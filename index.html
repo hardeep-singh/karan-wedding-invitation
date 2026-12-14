@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karanjit and Navneet v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Mukta+Mahee:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a Sikh Anand Karaj, regal, calm and bright
+   IDEA a royal-blue stage: velvet curtains and swag, gold fringe, blue and cream roses, cream backdrop
+   PICTURE curtains framing the names, a golden palki sahib with flowers beneath
+   COLOUR flat and classic: cream #fbf5e6, royal blue #22388f, navy ink #1d2a55, gold #b8923e; no gradients
+   TYPE Cinzel small caps for headings, EB Garamond for names and text, Mukta Mahee for Punjabi
+   LAYOUT laptop: curtains at both sides, content centred; phone: narrow curtains, content in the middle */
+:root{color-scheme:light;--bg:#fbf5e6;--parch:#f8efd9;--parch2:#f0e5c8;--ink:#1d2a55;--soft:#545a72;--maroon:#22388f;--maroon2:#172766;--green:#1e3280;--green2:#14245e;--gold:#b8923e;--gold2:#8f6d24;--goldl:#e6c983;--line:#e3d3a8;--card:#fffcf3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+[lang=pa]{font-family:"Mukta Mahee","Noto Sans Gurmukhi",sans-serif}
+h2{font:600 clamp(26px,3.6vw,38px)/1.2 Cinzel,Georgia,serif;color:var(--maroon);margin:0 0 .3em;text-align:center;text-wrap:balance}
+h2 [lang=pa],h3 [lang=pa]{font-size:.6em;font-weight:500;color:var(--gold2);display:block;margin-top:4px}
+h3{font:600 26px/1.2 "EB Garamond",Georgia,serif;color:var(--maroon);margin:0 0 .3em}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,88px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.orn{display:block;width:min(260px,70%);height:20px;margin:10px auto 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font:600 17px "EB Garamond",serif;text-decoration:none;border:1.5px solid var(--gold);cursor:pointer;transition:background .2s,color .2s}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="divider" viewBox="0 0 260 20"><path d="M0 10H96M164 10H260" stroke="#b8923e" stroke-width="1.2"/><path d="M96 10c10-9 22-9 26 0c-4 9-16 9-26 0zM164 10c-10-9-22-9-26 0c4 9 16 9 26 0z" fill="none" stroke="#b8923e" stroke-width="1.2"/><path d="M130 2l6 8-6 8-6-8z" fill="#b8923e"/><circle cx="114" cy="10" r="2" fill="#b8923e"/><circle cx="146" cy="10" r="2" fill="#b8923e"/></symbol>
+</svg>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--green2);color:var(--parch);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding:10px max(5vw,16px);border-bottom:2px solid var(--gold)}
+nav .mono{font:600 22px/1.2 "EB Garamond",serif;color:var(--goldl);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:2px 20px;list-style:none;margin:0;padding:0}
+nav ul a{display:inline-block;padding:8px 0;text-decoration:none;font-size:17px}
+nav ul a:hover{color:var(--goldl)}
+</style>
+<nav aria-label="Main">
+  <a class="mono" href="#top">Karanjit &amp; Navneet</a>
+  <ul>
+    <li><a href="#invite">Invitation</a></li>
+    <li><a href="#programme">Programme</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<style>
+.hero{position:relative;background:var(--bg);text-align:center;padding:clamp(86px,11vw,140px) clamp(70px,18vw,260px) 0;overflow:hidden}
+#frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative;z-index:1}
+.med{width:clamp(76px,10vw,100px);aspect-ratio:1;margin:0 auto 14px;border-radius:50%;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;display:grid;place-items:center;background:#fffaf0;font:700 clamp(30px,4.4vw,42px)/1 "Mukta Mahee",sans-serif;color:var(--gold)}
+.hero .pa{font:500 clamp(19px,2.6vw,24px)/1.4 "Mukta Mahee",sans-serif;color:var(--ink);margin:0}
+.sc{font:600 clamp(14px,1.9vw,18px)/1.5 Cinzel,Georgia,serif;color:var(--ink);letter-spacing:.04em;margin:6px 0 4px}
+.names{font:italic 600 clamp(40px,7vw,74px)/1.08 "EB Garamond",serif;color:var(--maroon);margin:4px 0}
+.names .amp{color:var(--gold)}
+.count{display:flex;justify-content:center;gap:clamp(12px,3.4vw,34px);margin:4px 0 18px;flex-wrap:wrap}
+.count div{min-width:58px}
+@media(max-width:480px){.count{gap:8px}.count div{min-width:50px}.count span{font-size:14px}}
+.count b{display:block;font:600 clamp(30px,5vw,42px)/1 Cinzel,serif;font-variant-numeric:tabular-nums;color:var(--maroon)}
+.count span{font-size:16px;color:var(--soft)}
+.hero .btn{background:var(--maroon);color:#fffaf0;border-color:var(--maroon);margin:4px}
+.hero .btn:hover{background:var(--maroon2)}
+.hero .btn.ghost{background:transparent;color:var(--maroon);border-color:var(--gold)}
+.hero .btn.ghost:hover{background:rgba(184,146,62,.14)}
+.palki{display:block;width:min(440px,100%);height:auto;margin:20px auto 0}
+/* animations */
+.sway{transform-box:view-box;transform-origin:0 0;animation:sway 7s ease-in-out infinite}
+.sway.r{animation-delay:-3.5s}
+@keyframes sway{0%,100%{transform:skewX(0deg)}50%{transform:skewX(1.4deg)}}
+.hero .in>*{animation:up .9s ease-out both}
+.hero .in>:nth-child(2){animation-delay:.15s}.hero .in>:nth-child(3){animation-delay:.3s}.hero .in>:nth-child(4){animation-delay:.45s}.hero .in>:nth-child(5){animation-delay:.6s}.hero .in>:nth-child(6){animation-delay:.75s}.hero .in>:nth-child(n+7){animation-delay:.9s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.med{animation:up .9s ease-out both,glow 3.2s ease-in-out 1s infinite!important}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(184,146,62,0)}50%{box-shadow:0 0 0 10px rgba(184,146,62,.18)}}
+.count b.bump{animation:bump .35s ease-out}
+@keyframes bump{0%{transform:translateY(-6px);opacity:.4}100%{transform:none;opacity:1}}
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.petal{position:absolute;top:-30px;width:12px;height:16px;border-radius:12px 0 12px 0;opacity:.85;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(30px,55vh) rotate(200deg)}100%{transform:translate(-10px,115vh) rotate(400deg)}}
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease-out,transform .8s ease-out}
+html.js .rv.on{opacity:1;transform:none}
+
+</style>
+<header class="hero" id="top">
+  <svg id="frame" aria-hidden="true"></svg>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="in">
+    <div class="med" lang="pa">ੴ</div>
+    <p class="pa" lang="pa">ਵਿਆਹ ਸੁਨੇਹੜਾ</p>
+    <p class="sc">The Shubh Anand Karaj of</p>
+    <h1 class="names">Karanjit <span class="amp">&amp;</span> Navneet</h1>
+    <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
+    <div class="count" id="count">
+      <div><b id="cd-d">–</b><span>days</span></div>
+      <div><b id="cd-h">–</b><span>hours</span></div>
+      <div><b id="cd-m">–</b><span>minutes</span></div>
+      <div><b id="cd-s">–</b><span>seconds</span></div>
+    </div>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Big+B+Palace+Ferozepur+Road+Mallanwala+Khas" rel="noopener">Directions to venue</a>
+    <a class="btn ghost" id="calLink" href="#">Add to calendar</a>
+    <svg class="palki" id="palki" viewBox="0 0 440 290" aria-hidden="true"></svg>
+  </div>
+</header>
+
+<style>
+.verse{text-align:center;margin:0 auto 34px;max-width:760px}
+.verse p{margin:0}
+.verse .g{font:500 clamp(20px,2.6vw,25px)/1.6 "Mukta Mahee",sans-serif;color:var(--maroon)}
+.verse .t{color:var(--soft);font-size:17px;margin-top:6px;font-style:italic}
+.inv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,48px)}
+.inv article{background:var(--card);border:1.5px solid var(--gold);outline:1px solid var(--line);outline-offset:-8px;border-radius:6px;padding:clamp(26px,3.6vw,44px);text-align:center}
+.inv p{margin:0 0 12px}
+.inv .who{font:600 24px/1.3 "EB Garamond",serif;color:var(--green)}
+.inv [lang=pa] .who{font:700 20px/1.5 "Mukta Mahee",sans-serif}
+.inv .big{font:600 36px/1.15 "EB Garamond",serif;color:var(--gold2);margin:8px 0}
+.inv [lang=pa] .big{font:700 30px/1.4 "Mukta Mahee",sans-serif}
+.inv .small{color:var(--soft);font-size:16.5px}
+.inv [lang=pa] p{font-size:17px;line-height:1.75}
+@media(max-width:780px){.inv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="invite">
+  <div class="wrap">
+    <div class="verse rv">
+      <p class="g" lang="pa">ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥</p>
+      <p class="g" lang="pa">ਲੱਖ ਖੁਸ਼ੀਆਂ ਪਾਤਸ਼ਾਹੀਆਂ, ਜੇ ਸਤਿਗੁਰ ਨਦਰਿ ਕਰੇ ॥</p>
+      <p class="t">A hundred thousand joys and kingdoms are ours, when the True Guru bestows His glance of grace.</p>
+      <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
+      <p class="g" lang="pa">‘ਪੰਜਾਬ ਵਸਦਾ ਗੁਰਾਂ ਦੇ ਨਾਂ ਤੇ’</p>
+    </div>
+    <div class="inv">
+      <article class="rv" lang="pa">
+        <p class="small">ਸਵ: ਸਰਦਾਰਨੀ ਅਤੇ ਸਵ: ਸ: ਸੋਹਣ ਸਿੰਘ ਜੋਸਨ<br>ਇਹਨਾਂ ਦੇ ਆਸ਼ਿਰਵਾਦ ਸਦਕਾ</p>
+        <p class="who">ਸ: ਦਰਸ਼ਨ ਸਿੰਘ ਜੋਸਨ ਅਤੇ ਸਰਦਾਰਨੀ ਅਮਨਦੀਪ ਕੌਰ</p>
+        <p>ਆਪ ਜੀ ਨੂੰ ਨਿਮਰਤਾ ਸਹਿਤ ਬੇਨਤੀ ਕਰਦੇ ਹਾਂ ਕਿ ਸਾਡੇ ਲਾਡਲੇ ਸਪੁੱਤਰ</p>
+        <p class="big">ਕਰਨਜੀਤ ਸਿੰਘ</p>
+        <p>ਦਾ ਸ਼ੁਭ ਅਨੰਦ ਕਾਰਜ</p>
+        <p class="big">ਨਵਨੀਤ ਕੌਰ</p>
+        <p class="small">(ਸਪੁੱਤਰੀ ਸ: ਕੁਲਦੀਪ ਸਿੰਘ ਬਿੰਦ ਅਤੇ ਸਰਦਾਰਨੀ ਮਨਜੀਤ ਕੌਰ<br>ਨਿਵਾਸੀ ਪਿੰਡ ਸ਼ੇਰ ਖਾਂ (ਫਿਰੋਜ਼ਪੁਰ))</p>
+        <p>ਦੇ ਨਾਲ ਹੋਣਾ ਨਿਸ਼ਚਿਤ ਹੋਇਆ ਹੈ। ਅਜਿਹੇ ਸ਼ੁਭ ਸਮੇਂ ਆਪ ਜਿਹੇ ਰਿਸ਼ਤੇਦਾਰਾਂ ਅਤੇ ਮਿੱਤਰਾਂ ਨਾਲ ਹੀ ਸ਼ੋਭਦੇ ਹਨ। ਸੋ ਆਪ ਜੀ ਨੇ ਦਿੱਤੇ ਪ੍ਰੋਗਰਾਮ ਅਨੁਸਾਰ ਪਰਿਵਾਰ ਸਮੇਤ ਸਾਡੇ ਨਿਵਾਸ ਅਸਥਾਨ ਬਸਤੀ ਅਕਾਲੀਆਂ ਵਾਲੀ ਪਿੰਡ ਚੁਗੱਤੇ ਵਾਲਾ (ਫਿਰੋਜ਼ਪੁਰ) ਵਿਖੇ ਦਰਸ਼ਨ ਦੇਣ ਦੀ ਕ੍ਰਿਪਾਲਤਾ ਕਰਨੀ ਜੀ।</p>
+        <p class="small">ਆਪ ਜੀ ਦੇ ਧੰਨਵਾਦੀ ਹੋਵਾਂਗੇ।</p>
+      </article>
+      <article class="rv">
+        <p class="small">With the blessings of the late Sardarni and the late S. Sohan Singh Josan</p>
+        <p class="who">S. Darshan Singh Josan and Sardarni Amandeep Kaur</p>
+        <p>humbly request your presence at the Shubh Anand Karaj of their beloved son</p>
+        <p class="big">Karanjit Singh</p>
+        <p>with</p>
+        <p class="big">Navneet Kaur</p>
+        <p class="small">daughter of S. Kuldeep Singh Bind and Sardarni Manjit Kaur, of village Sher Khan (Ferozepur)</p>
+        <p>Such happy occasions are graced only by relatives and friends like you. We warmly invite you and your family to join us, as per the programme, at our home in Basti Akaliyan Wali, village Chugatte Wala (Ferozepur).</p>
+        <p class="small">We will be grateful for your presence.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.prog{background:var(--parch2);border-top:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold)}
+.prog-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,60px);align-items:start}
+.dayline{font:700 clamp(24px,3vw,30px)/1.25 "EB Garamond",serif;color:var(--maroon);margin:0 0 2px}
+.dayline+p{font:500 18px/1.4 "Mukta Mahee",sans-serif;color:var(--soft);margin:0 0 14px}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:22px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.sched li:last-child{border-bottom:0}
+.sched time{font:700 34px/1 "EB Garamond",serif;color:var(--gold2);white-space:nowrap;min-width:3.4em}
+.sched time small{font-size:.5em;margin-left:4px}
+.sched b{display:block;font-weight:600;font-size:21px;color:var(--green)}
+.sched span{color:var(--soft);font-size:17px}
+.venue{background:var(--card);border:1.5px solid var(--gold);outline:1px solid var(--line);outline-offset:-8px;border-radius:6px;padding:28px 30px;text-align:center}
+.venue p{margin:0 0 8px;color:var(--soft)}
+.venue .vpa{font:500 18px/1.5 "Mukta Mahee",sans-serif;color:var(--ink)}
+.venue a{color:var(--maroon);font-weight:600}
+@media(max-width:760px){.prog-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band prog" id="programme">
+  <div class="wrap">
+    <h2>Programme <span lang="pa">ਪ੍ਰੋਗਰਾਮ</span></h2>
+    <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
+    <div class="prog-grid">
+      <div>
+        <p class="dayline">Saturday, 6 February 2027</p>
+        <p lang="pa">ਦਿਨ ਸ਼ਨੀਵਾਰ 6 ਫਰਵਰੀ 2027</p>
+        <ol class="sched rv">
+          <li><time>10:00<small>am</small></time><div><b>Shagun <span lang="pa">· ਸ਼ਗਨ</span></b><span>10:00 ਵਜੇ ਸਵੇਰੇ</span></div></li>
+          <li><time>11:00<small>am</small></time><div><b>Party <span lang="pa">· ਪਾਰਟੀ</span></b><span>11:00 ਵਜੇ ਸਵੇਰੇ</span></div></li>
+        </ol>
+      </div>
+      <div class="venue rv">
+        <h3>Big B Palace <span lang="pa">ਬਿਗ ਬੀ ਪੈਲੇਸ</span></h3>
+        <p>Ferozepur Road, Mallanwala Khas, Punjab</p>
+        <p class="vpa" lang="pa">ਫਿਰੋਜ਼ਪੁਰ ਰੋਡ, ਮੱਲਾਂਵਾਲਾ ਖਾਸ</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=Big+B+Palace+Ferozepur+Road+Mallanwala+Khas" rel="noopener">Open in Google Maps</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.kids{text-align:center}
+.kids .say{font:500 clamp(22px,3.4vw,32px)/1.5 "Mukta Mahee",sans-serif;color:var(--maroon);margin:0}
+.kids .en{color:var(--soft);margin:6px 0 14px;font-style:italic}
+.kids .from{font:600 26px/1.3 "EB Garamond",serif;color:var(--gold2);margin:0}
+.kids .from+p{font:500 17px "Mukta Mahee",sans-serif;color:var(--soft);margin:4px 0 0}
+</style>
+<section class="band kids">
+  <div class="wrap rv">
+    <p class="say" lang="pa">ਮੇਰੇ ਚਾਚੂ ਕੀ ਸ਼ਾਦੀ ਪਲ ਜਲੂਲ ਜਲੂਲ ਆਨਾ</p>
+    <p class="en">Do come to my Chachu's wedding, okay?</p>
+    <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
+    <p class="from">Sehaj, Samarth &amp; Sabar</p>
+    <p lang="pa">ਸਹਿਜ, ਸਮਰੱਥ, ਸਬਰ</p>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--green);color:var(--parch);border-top:3px solid var(--gold)}
+.contact h2{color:var(--goldl)}
+.contact h2 [lang=pa],.contact h3 [lang=pa]{color:#e8dcc0}
+.c-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(22px,4vw,48px)}
+.contact .box{border:1.5px solid var(--gold);outline:1px solid rgba(227,196,124,.35);outline-offset:-8px;border-radius:6px;padding:clamp(24px,3vw,36px)}
+.contact h3{color:var(--goldl)}
+.contact ul{list-style:none;margin:0 0 18px;padding:0}
+.contact li{padding:4px 0;font-size:19px}
+.contact li [lang=pa]{color:#e8dcc0;margin-left:8px;font-size:17px}
+.phones{display:grid;gap:10px}
+.phone{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.phone .num{font:700 24px/1 "EB Garamond",serif;white-space:nowrap;min-width:7.4em;color:#fff8ea}
+.phone a{min-height:44px;padding:0 18px;font-size:16px;color:var(--parch)}
+.phone a:hover{background:rgba(227,196,124,.18)}
+.fam{font:600 24px/1.4 "EB Garamond",serif;margin:0}
+.fam+p{font:500 18px/1.6 "Mukta Mahee",sans-serif;color:#e8dcc0;margin:4px 0 0}
+@media(max-width:780px){.c-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>With warm regards <span lang="pa">ਸਵਾਗਤ ਕਰਤਾ</span></h2>
+    <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
+    <div class="c-grid">
+      <div class="box rv">
+        <h3>Welcomed by <span lang="pa">ਸਵਾਗਤ ਕਰਤਾ</span></h3>
+        <ul>
+          <li>S. Darshan Singh Josan <span lang="pa">ਸ: ਦਰਸ਼ਨ ਸਿੰਘ ਜੋਸਨ</span></li>
+          <li>S. Sheetal Singh Josan <span lang="pa">ਸ: ਸ਼ੀਤਲ ਸਿੰਘ ਜੋਸਨ</span></li>
+          <li>The entire Josan family <span lang="pa">ਸਮੂਹ ਜੋਸਨ ਪਰਿਵਾਰ</span></li>
+        </ul>
+        <div class="phones">
+          <div class="phone"><span class="num">94631 33122</span><a class="btn" href="tel:+919463133122">Call</a><a class="btn" href="https://wa.me/919463133122" rel="noopener">WhatsApp</a></div>
+          <div class="phone"><span class="num">94639 77622</span><a class="btn" href="tel:+919463977622">Call</a><a class="btn" href="https://wa.me/919463977622" rel="noopener">WhatsApp</a></div>
+        </div>
+      </div>
+      <div class="box rv">
+        <h3>Eagerly awaiting you <span lang="pa">ਦਰਸ਼ਨ ਅਭਿਲਾਸ਼ੀ</span></h3>
+        <p class="fam">Nanke and Dadke</p>
+        <p lang="pa">ਨਾਨਕੇ ਅਤੇ ਦਾਦਕੇ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--maroon2);color:#ecdcc4;text-align:center;padding:42px max(5vw,16px);border-top:3px solid var(--gold)}
+footer .names{font-size:34px;color:var(--goldl)}
+footer p{margin:6px 0;font-size:17px}
+</style>
+<footer>
+  <div class="names">Karanjit &amp; Navneet</div>
+  <p>06 · 02 · 2027 · Big B Palace, Mallanwala Khas</p>
+  <p lang="pa">ਸਮੂਹ ਜੋਸਨ ਪਰਿਵਾਰ</p>
+</footer>
+
+<script>
+{
+  const WEDDING = new Date(Date.UTC(2027, 1, 6, 4, 30, 0)); // 6 Feb 2027, 10:00 am India time
+  const CAL = {title:"Karanjit Singh & Navneet Kaur – Shubh Anand Karaj", start:"20270206T043000Z", end:"20270206T103000Z", place:"Big B Palace, Ferozepur Road, Mallanwala Khas, Punjab"};
+  const el = id => document.getElementById(id);
+  let seed = 11;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+  const hero = document.querySelector('.hero'), frame = el('frame');
+  const rose = (x, y, r, blue) => {
+    const c = blue ? ['#22388f','#3550ad','#6f88d6','#162a72'] : ['#efe3c4','#f8f1dc','#fffaf0','#d6c49a'];
+    let g = `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rnd()*360).toFixed(0)})">`;
+    for (let k = 0; k < 6; k++) g += `<ellipse cx="0" cy="${-r*.55}" rx="${r*.5}" ry="${r*.6}" fill="${c[0]}" stroke="${c[3]}" stroke-width=".8" transform="rotate(${k*60})"/>`;
+    for (let k = 0; k < 5; k++) g += `<ellipse cx="0" cy="${-r*.32}" rx="${r*.36}" ry="${r*.42}" fill="${c[1]}" stroke="${c[3]}" stroke-width=".7" transform="rotate(${k*72+30})"/>`;
+    g += `<circle r="${r*.34}" fill="${c[2]}" stroke="${c[3]}" stroke-width=".7"/><path d="M${-r*.18} 0a${r*.18} ${r*.18} 0 1 1 ${r*.2} ${r*.12}" fill="none" stroke="${c[3]}" stroke-width=".9"/>`;
+    return g + '</g>';
+  };
+  const leaf = (x, y, a, s, c) => `<path d="M0 0C${6*s} ${-7*s} ${18*s} ${-7*s} ${24*s} 0C${18*s} ${7*s} ${6*s} ${7*s} 0 0Z" fill="${c}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})"/>`;
+  const cluster = (x, y, sc) => {
+    let s = '';
+    for (let i = 0; i < 9; i++) s += leaf(x + (rnd()-.5)*110*sc, y + (rnd()-.5)*90*sc, rnd()*360, (1 + rnd()) * sc, rnd() > .5 ? '#c4a253' : '#9c935c');
+    const n = [[0,0,1,true],[-.7,.35,.8,false],[.65,.3,.75,false],[.1,-.6,.7,true],[-.2,.8,.6,true]];
+    n.forEach(([dx, dy, rr, b]) => s += rose(x + dx*60*sc, y + dy*55*sc, 30*rr*sc, b));
+    return s;
+  };
+  const drawFrame = () => {
+    seed = 11;
+    const W = hero.clientWidth, H = hero.clientHeight;
+    const cw = Math.min(260, Math.max(64, W * .18)), sh = Math.min(96, Math.max(50, W * .07)), sc = Math.min(1.1, Math.max(.55, W / 1200));
+    let s = ``;
+    const side = () => {
+      const tx = cw * .42, ty = H * .6;
+      let c = `<path d="M-40 0H${cw+24}C${cw*.95} ${H*.22} ${cw*.4} ${H*.45} ${tx} ${ty}C${cw*.55} ${H*.72} ${cw*.95} ${H*.88} ${cw*1.05} ${H}H-40Z" fill="#22388f"/>`;
+      for (let f = .3; f < 1; f += .3) c += `<path d="M${(cw+24)*f} 0C${cw*.95*f} ${H*.22} ${cw*.4*f} ${H*.45} ${tx*f} ${ty}C${cw*.55*f} ${H*.72} ${cw*.95*f} ${H*.88} ${cw*1.05*f} ${H}" fill="none" stroke="#192b75" stroke-opacity="1" stroke-width="2"/>`;
+      c += `<path d="M${cw+24} 0C${cw*.95} ${H*.22} ${cw*.4} ${H*.45} ${tx} ${ty}C${cw*.55} ${H*.72} ${cw*.95} ${H*.88} ${cw*1.05} ${H}" fill="none" stroke="#c9a45a" stroke-width="2.5"/>`;
+      c += `<ellipse cx="${tx*.7}" cy="${ty}" rx="${tx*.75}" ry="9" fill="#c9a45a" stroke="#8f6d24"/><path d="M${tx*1.2} ${ty}q10 6 4 34" fill="none" stroke="#c9a45a" stroke-width="3"/><path d="M${tx*1.2-6} ${ty+34}h20l-4 26h-12z" fill="#c9a45a"/>`;
+      return c;
+    };
+    s += `<g class="sway">${side()}</g><g transform="translate(${W} 0) scale(-1 1)"><g class="sway r">${side()}</g></g>`;
+    s += `<rect x="0" y="0" width="${W}" height="${sh*.42}" fill="#1b2e78"/><rect x="0" y="${sh*.42-3}" width="${W}" height="3" fill="#c9a45a"/>`;
+    const n = Math.max(3, Math.round(W / 280)), sw = W / n;
+    for (let i = 0; i < n; i++) {
+      const x0 = i * sw, x1 = x0 + sw, m = (x0 + x1) / 2, d = sh * 1.25;
+      s += `<path d="M${x0} ${sh*.4}Q${m} ${sh*.4 + d*2} ${x1} ${sh*.4}Z" fill="#22388f"/>`;
+      for (const k of [.45, .7]) s += `<path d="M${x0+sw*.12} ${sh*.42}Q${m} ${sh*.4 + d*2*k} ${x1-sw*.12} ${sh*.42}" fill="none" stroke="#192b75" stroke-opacity="1" stroke-width="2"/>`;
+      for (let t = .04; t < .97; t += 8 / sw) { const u = 1 - t, y = u*u*sh*.4 + 2*u*t*(sh*.4 + d*2) + t*t*sh*.4, x = u*u*x0 + 2*u*t*m + t*t*x1; s += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(y+9).toFixed(1)}" stroke="#d9b86a" stroke-width="1.6"/><circle cx="${x.toFixed(1)}" cy="${(y+10).toFixed(1)}" r="1.8" fill="#e6c983"/>`; }
+      if (i) s += `<path d="M${x0} ${sh*.3}l-6 ${sh*.5}h12z" fill="#c9a45a"/><path d="M${x0-7} ${sh*.8}h14l-3 ${sh*.45}h-8z" fill="#d9b86a"/>`;
+    }
+    s += cluster(cw * .25, sh * .45, sc) + cluster(W - cw * .25, sh * .45, sc);
+    s += cluster(cw * .35, H - 40 * sc, sc) + cluster(W - cw * .35, H - 40 * sc, sc);
+    frame.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    frame.innerHTML = s;
+  };
+  const ro = new ResizeObserver(drawFrame); ro.observe(hero);
+
+  /* golden palki */
+  let pk = ``;
+  pk += `<path d="M150 112Q150 40 220 22Q290 40 290 112Z" fill="#c9a24a" stroke="#8f6d24"/>`;
+  for (let i = 0; i < 7; i++) pk += `<path d="M${160+i*20} 112Q${170+i*20} ${60+Math.abs(3-i)*8} 220 26" fill="none" stroke="#8f6d24" stroke-opacity=".5"/>`;
+  pk += `<path d="M216 22l4-26 4 26z" fill="#c9a45a"/><circle cx="220" cy="-2" r="0" /><circle cx="220" cy="8" r="5" fill="#e6c983"/>`;
+  pk += `<rect x="140" y="110" width="160" height="12" fill="#c9a24a"/>`;
+  for (let i = 0; i < 8; i++) pk += `<path d="M${142+i*20} 122q10 18 20 0z" fill="#e7a9bb" stroke="#c97f96"/>`;
+  for (const x of [146, 290]) pk += `<rect x="${x}" y="122" width="5" height="108" fill="#c9a24a"/>`;
+  pk += `<path d="M154 140h132v70h-132z" fill="#f2c6d2"/><path d="M154 140q66 26 132 0" fill="#e7a9bb"/><path d="M168 170h104v40h-104z" fill="#e7a9bb" opacity=".7"/>`;
+  pk += `<rect x="120" y="230" width="200" height="22" fill="#c9a24a"/><rect x="104" y="252" width="232" height="16" fill="#d9b86a"/>`;
+  const bq = (bx, by) => { let b = ''; for (let i = 0; i < 9; i++) b += leaf(bx + (rnd()-.5)*50, by + (rnd()-.5)*40, rnd()*360, .9, '#6f8a55'); for (let i = 0; i < 6; i++) { const r = 8 + rnd()*5; b += `<circle cx="${(bx+(rnd()-.5)*44).toFixed(1)}" cy="${(by+(rnd()-.5)*34).toFixed(1)}" r="${r.toFixed(1)}" fill="${['#e48aa4','#c94f6d','#f3c1cd','#fffaf0'][i%4]}" stroke="#b0546d" stroke-width=".6"/>`; } return b + `<path d="M${bx-16} ${by+20}h32l-6 30h-20z" fill="#c9a24a"/>`; };
+  pk += bq(62, 210) + bq(378, 210);
+  el('palki').innerHTML = pk;
+
+
+  /* falling petals */
+  const pc = ['#e8862a','#f4b740','#e48aa4','#fffaf0','#c9a24a'];
+  el('petals').innerHTML = Array.from({length: 16}, (_, i) => `<span class="petal" style="left:${(i*6.3+rnd()*5).toFixed(1)}%;background:${pc[i%5]};animation-duration:${(9+rnd()*8).toFixed(1)}s;animation-delay:${(-rnd()*14).toFixed(1)}s;transform:scale(${(.7+rnd()*.6).toFixed(2)})"></span>`).join('');
+
+  /* reveal sections as they scroll in */
+  document.documentElement.classList.add('js');
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold: .12}) : null;
+  document.querySelectorAll('.rv').forEach(n => io ? io.observe(n) : n.classList.add('on'));
+
+  /* countdown */
+  const pad = n => String(n).padStart(2, '0');
+  let timer;
+  const tick = () => {
+    let s = Math.max(0, Math.floor((WEDDING - new Date()) / 1000));
+    if (s === 0) { el('count').innerHTML = '<div><b>Today</b><span>is the day · ਅੱਜ ਸ਼ੁਭ ਦਿਨ ਹੈ</span></div>'; clearInterval(timer); return; }
+    el('cd-d').textContent = Math.floor(s / 86400); s %= 86400;
+    el('cd-h').textContent = pad(Math.floor(s / 3600)); s %= 3600;
+    el('cd-m').textContent = pad(Math.floor(s / 60));
+    const sb = el('cd-s'); sb.textContent = pad(s % 60); sb.classList.remove('bump'); void sb.offsetWidth; sb.classList.add('bump');
+  };
+  timer = setInterval(tick, 1000); tick();
+
+  el('calLink').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(CAL.title) +
+    '&dates=' + CAL.start + '/' + CAL.end + '&location=' + encodeURIComponent(CAL.place);
+  el('calLink').target = '_blank'; el('calLink').rel = 'noopener';
+}
+</script>
+</body>
+</html>
