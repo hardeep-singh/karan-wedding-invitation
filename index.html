@@ -71,7 +71,7 @@ html.cover-on{overflow:hidden}
 html.cover-on .cover,.cover.out{display:grid}
 .cover{position:fixed;inset:0;z-index:50;place-items:center;padding:24px;padding-bottom:max(24px,env(safe-area-inset-bottom));color:var(--parch);text-align:center;overflow:hidden}
 .door{position:absolute;top:0;bottom:0;width:50.5%;background:var(--green2);transition:transform 1.4s cubic-bezier(.75,0,.2,1) .35s;will-change:transform}
-.door.l{left:0;box-shadow:inset -2px 0 0 var(--gold)}.door.r{right:0;box-shadow:inset 2px 0 0 var(--gold)}
+.door.l{left:0}.door.r{right:0}
 .door::before{content:"";position:absolute;top:14px;bottom:14px;border:1.5px solid var(--gold);pointer-events:none}
 .door::after{content:"";position:absolute;top:22px;bottom:22px;border:1px solid rgba(230,201,131,.4);pointer-events:none}
 .door.l::before{left:14px;right:0;border-right:0;border-radius:8px 0 0 8px}.door.l::after{left:22px;right:0;border-right:0;border-radius:5px 0 0 5px}
@@ -101,6 +101,10 @@ html.cover-on .hero .in>*,html.cover-on .hero .med{animation-play-state:paused!i
 /* floating music button */
 .mbtn{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:var(--green2);color:var(--goldl);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(20,36,94,.35)}
 .mbtn[hidden]{display:none}
+.mbtn.ask{animation:ring 1.8s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(230,201,131,.7),0 4px 14px rgba(20,36,94,.35)}100%{box-shadow:0 0 0 16px rgba(230,201,131,0),0 4px 14px rgba(20,36,94,.35)}}
+.mtip{position:fixed;z-index:20;right:calc(max(16px,env(safe-area-inset-right)) + 62px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 12px);background:var(--green2);color:var(--goldl);border:1px solid var(--gold);border-radius:999px;padding:4px 14px;font:600 15px/1.4 "EB Garamond",serif;box-shadow:0 4px 14px rgba(20,36,94,.3);pointer-events:none;transition:opacity .4s}
+.mtip[hidden]{display:block;opacity:0}
 .mbtn svg{width:24px;height:24px}
 .mbtn.playing svg{animation:spin 6s linear infinite}
 .mbtn .off{display:none}.mbtn:not(.playing) .on{display:none}.mbtn:not(.playing) .off{display:block}
@@ -123,7 +127,8 @@ html.cover-on .hero .in>*,html.cover-on .hero .med{animation-play-state:paused!i
 <script>/* fallback so the cover always opens, even if content.json fails to load */
 { const bail = () => { const c = document.getElementById('cover'); if (c && !c.dataset.ready) { document.documentElement.classList.remove('cover-on'); c.remove(); } };
   document.getElementById('openBtn').onclick = bail; setTimeout(bail, 8000); }</script>
-<audio id="bgm" loop preload="none"></audio>
+<audio id="bgm" loop preload="auto"></audio>
+<p class="mtip" id="mtip" hidden>Tap for music ♪</p>
 <button class="mbtn" id="mbtn" type="button" aria-label="Music on or off" hidden>
   <svg class="on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
   <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/><path d="M3 3l18 18"/></svg>
@@ -527,31 +532,35 @@ footer p{margin:6px 0;font-size:17px}
   const guest = new URLSearchParams(location.search).get('to');
   if (guest) { el('dear').textContent = `${C.cover.dear || 'Dear'} ${guest.slice(0, 60)},`; el('dear').hidden = false; }
 
-  /* music: browsers only allow sound after the guest touches the page.
-     We try to play when the invitation opens; if blocked, it starts on the first touch. */
-  const audio = el('bgm'), mbtn = el('mbtn'), M = C.music || {};
-  let wanted = false;
+  /* music is always on: we try to play straight away; browsers block sound until the guest
+     taps the page, so if blocked it starts on the very first tap anywhere (and keeps trying). */
+  const audio = el('bgm'), mbtn = el('mbtn'), mtip = el('mtip'), M = C.music || {};
+  let wanted = true;                       // false only when the guest presses mute
   const target = Math.min(1, Math.max(0, +M.volume || .6));
-  const fadeIn = () => { audio.volume = 0; const t = setInterval(() => { audio.volume = Math.min(target, audio.volume + target / 20); if (audio.volume >= target) clearInterval(t); }, 100); };
-  const play = () => { wanted = true; return audio.play().then(() => { mbtn.classList.add('playing'); fadeIn(); return true; }).catch(() => { mbtn.classList.remove('playing'); return false; }); };
-  const pause = () => { wanted = false; audio.pause(); mbtn.classList.remove('playing'); };
-  const playOnFirstTouch = () => {
-    const kinds = ['pointerdown', 'touchstart', 'keydown'];
-    const go = e => {
-      kinds.forEach(k => removeEventListener(k, go, true));
-      if (mbtn.contains(e.target)) return;          // the music button handles itself
-      if (wanted && audio.paused) play();
-    };
-    kinds.forEach(k => addEventListener(k, go, {capture: true, passive: true}));
+  let fadeT;
+  const fadeIn = () => { clearInterval(fadeT); audio.volume = 0; fadeT = setInterval(() => { audio.volume = Math.min(target, audio.volume + target / 20); if (audio.volume >= target) clearInterval(fadeT); }, 100); };
+  const blocked = on => { mbtn.classList.toggle('ask', on); mtip.hidden = !on; };
+  const play = () => audio.play()
+    .then(() => { mbtn.classList.add('playing'); blocked(false); fadeIn(); return true; })
+    .catch(() => { mbtn.classList.remove('playing'); return false; });
+  const pause = () => { wanted = false; audio.pause(); mbtn.classList.remove('playing'); blocked(false); };
+  // events that count as a real tap for the browser's sound rules (touchstart / scrolling do not)
+  const GESTURES = ['pointerup', 'touchend', 'click', 'keydown'];
+  const onGesture = e => {
+    if (mbtn.contains(e.target)) return;                 // the music button handles itself
+    if (!wanted || !audio.paused) return;
+    play().then(ok => { if (ok) GESTURES.forEach(k => removeEventListener(k, onGesture, true)); });
   };
   if (M.file) {
     audio.src = M.file;
-    audio.addEventListener('error', () => { mbtn.hidden = true; });
-    mbtn.onclick = () => audio.paused ? play() : pause();
+    audio.addEventListener('error', () => { mbtn.hidden = true; blocked(false); });
+    mbtn.onclick = () => { if (audio.paused) { wanted = true; play(); } else pause(); };
+    GESTURES.forEach(k => addEventListener(k, onGesture, {capture: true, passive: true}));
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) audio.pause();
       else if (wanted) audio.play().catch(() => {});
     });
+    play();                                              // works where the browser allows it
   }
 
   /* slow automatic scroll through the page; any touch, wheel, key or manual scroll stops it */
@@ -590,7 +599,7 @@ footer p{margin:6px 0;font-size:17px}
   let opened = false, openTimer;
   const openInvite = () => {
     if (opened) return; opened = true; clearTimeout(openTimer);
-    if (M.file) { mbtn.hidden = false; play().then(ok => { if (!ok) playOnFirstTouch(); }); }
+    if (M.file) { mbtn.hidden = false; if (wanted && audio.paused) play().then(ok => blocked(!ok)); }
     scrollTo(0, 0);
     root.classList.add('opening');
     cover.classList.add('out');
