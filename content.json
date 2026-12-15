@@ -8,8 +8,8 @@
     "invitedPa": "ਆਪ ਜੀ ਨੂੰ ਸੱਦਾ ਹੈ",
     "invited": "You are invited to the wedding of",
     "dear": "Dear",
-    "button": "Open Invitation",
-    "hint": "Opening your invitation…"
+    "date": "06 · 02 · 2027",
+    "tapHint": "Tap anywhere to open"
   },
   "music": {
     "file": "music/song.mp3",
@@ -139,8 +139,9 @@
   },
   "autoScroll": {
     "enabled": true,
-    "openAfterSeconds": 3.5,
-    "startAfterSeconds": 2.5,
-    "speed": 50
+    "openAfterSeconds": 5,
+    "startAfterSeconds": 2,
+    "speed": 65,
+    "resumeAfterSeconds": 5
   }
 }

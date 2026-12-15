@@ -65,71 +65,91 @@ a{color:inherit}
 </head>
 <body>
 <style>
-/* ---------- opening cover: opens by itself (or on tap) like two doors ---------- */
+/* ---------- landing screen: couple photo intro, then zooms away into the page ---------- */
 .cover{display:none}
 html.cover-on{overflow:hidden}
 html.cover-on .cover,.cover.out{display:grid}
-.cover{position:fixed;inset:0;z-index:50;place-items:center;padding:24px;padding-bottom:max(24px,env(safe-area-inset-bottom));color:var(--parch);text-align:center;overflow:hidden}
-.door{position:absolute;top:0;bottom:0;width:50.5%;background:var(--green2);transition:transform 1.4s cubic-bezier(.75,0,.2,1) .35s;will-change:transform}
-.door.l{left:0}.door.r{right:0}
-.door::before{content:"";position:absolute;top:14px;bottom:14px;border:1.5px solid var(--gold);pointer-events:none}
-.door::after{content:"";position:absolute;top:22px;bottom:22px;border:1px solid rgba(230,201,131,.4);pointer-events:none}
-.door.l::before{left:14px;right:0;border-right:0;border-radius:8px 0 0 8px}.door.l::after{left:22px;right:0;border-right:0;border-radius:5px 0 0 5px}
-.door.r::before{right:14px;left:0;border-left:0;border-radius:0 8px 8px 0}.door.r::after{right:22px;left:0;border-left:0;border-radius:0 5px 5px 0}
-.cover.out .door.l{transform:translateX(-101%)}.cover.out .door.r{transform:translateX(101%)}
-.cover .box{transition:opacity .5s ease,transform .6s ease}
-.cover.out .box{opacity:0;transform:scale(.94)}
-.cover.gone{visibility:hidden}
-.bar-wrap{width:min(220px,70%);height:2px;margin:18px auto 0;background:rgba(230,201,131,.25);border-radius:2px;overflow:hidden}
-.bar-wrap i{display:block;height:100%;width:0;background:var(--goldl);transition:width linear}
-.bar-wrap.go i{width:100%}
-html.opening .hero{animation:zoomin 1.9s cubic-bezier(.2,.7,.2,1) both}
-@keyframes zoomin{from{transform:scale(1.07)}to{transform:none}}
-.cover .box{position:relative;max-width:520px}
-.cover .med{background:transparent;color:var(--goldl);border-color:var(--goldl);outline-color:var(--goldl)}
-.cover .ipa{font:500 22px/1.5 "Mukta Mahee",sans-serif;color:var(--goldl);margin:0}
-.cover .ien{font:600 clamp(13px,3.4vw,16px)/1.5 Cinzel,Georgia,serif;letter-spacing:.05em;margin:4px 0 10px;color:#e8dcc0}
-.cover .dear{font:italic 600 22px/1.4 "EB Garamond",serif;color:#fff8ea;margin:0 0 6px}
-.cover .names{color:#fff8ea;margin:0 0 6px}
-.cover .names .amp{color:var(--goldl)}
-.cover .orn{margin:12px auto 24px}
-.cover .open{background:var(--gold);color:#fffaf0;border-color:var(--goldl);font-size:19px;min-height:54px;padding:0 34px;animation:pulse 2.4s ease-in-out infinite}
-.cover .open:hover{background:var(--gold2)}
-.cover .hint{font-size:15px;color:#cdd3ea;margin:8px 0 0}
+.cover{position:fixed;inset:0;z-index:50;place-items:center;overflow:hidden;cursor:pointer;color:var(--parch);text-align:center;
+  padding:max(18px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom));
+  background:radial-gradient(120% 70% at 50% 42%,#26408f 0%,#172a6b 45%,#0e1b4a 100%)}
+.cover::before{content:"";position:absolute;inset:12px;border:1px solid rgba(230,201,131,.55);border-radius:10px;pointer-events:none;animation:cvFade 1.2s ease .2s both}
+.cv-glow{position:absolute;left:50%;top:44%;width:120vmax;height:120vmax;translate:-50% -50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(230,201,131,.22) 0%,rgba(230,201,131,0) 45%);animation:cvGlow 4s ease-in-out infinite alternate}
+.sparks{position:absolute;inset:0;pointer-events:none}
+.sparks i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#f3dc9c;box-shadow:0 0 8px 2px rgba(243,220,156,.7);opacity:0;animation:rise linear infinite}
+.cv{position:relative;display:flex;flex-direction:column;align-items:center;max-width:520px;width:100%}
+.cv>*{margin:0}
+.cv .med{width:clamp(52px,7.5vh,70px);width:clamp(52px,7.5svh,70px);font-size:clamp(22px,3.4vh,30px);font-size:clamp(22px,3.4svh,30px);margin-bottom:1.2vh;margin-bottom:1.2svh;background:transparent;color:var(--goldl);border-color:var(--goldl);outline-color:var(--goldl);animation:cvPop .9s cubic-bezier(.2,.8,.2,1.2) .2s both!important}
+.cv .dear{font:italic 600 clamp(18px,2.6vh,22px)/1.3 "EB Garamond",serif;font:italic 600 clamp(18px,2.6svh,22px)/1.3 "EB Garamond",serif;color:#fff8ea;margin-bottom:.4vh;margin-bottom:.4svh;animation:cvUp .8s ease .45s both}
+.cv .ipa{font:500 clamp(17px,2.5vh,21px)/1.4 "Mukta Mahee",sans-serif;font:500 clamp(17px,2.5svh,21px)/1.4 "Mukta Mahee",sans-serif;color:var(--goldl);animation:cvUp .8s ease .55s both}
+.cv-photo{position:relative;width:min(72vw,34vh);width:min(72vw,34svh);margin:2vh 0 2.2vh;margin:2svh 0 2.2svh;padding:6px;border:2px solid var(--goldl);border-radius:50% 50% 12px 12px/24% 24% 12px 12px;
+  box-shadow:0 0 0 6px rgba(230,201,131,.12),0 18px 50px rgba(0,0,0,.45),0 0 60px rgba(230,201,131,.25);animation:cvFrame 1s ease .6s both}
+.cv-photo .clip{position:relative;overflow:hidden;border-radius:50% 50% 8px 8px/23% 23% 8px 8px;aspect-ratio:4/5;animation:cvReveal 1.3s cubic-bezier(.7,0,.2,1) .8s both}
+.cv-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:cvKen 7s ease-out .8s both}
+.cv-photo .clip::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:40%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,246,214,.55),rgba(255,255,255,0));animation:cvShine 1.2s ease 2.1s both}
+.cv .ien{font:600 clamp(11px,1.6vh,14px)/1.4 Cinzel,Georgia,serif;font:600 clamp(11px,1.6svh,14px)/1.4 Cinzel,Georgia,serif;letter-spacing:.12em;color:#e8dcc0;animation:cvUp .8s ease 1.6s both}
+.cv-names{font:italic 600 clamp(28px,min(9.2vw,5.6vh),58px)/1.1 "EB Garamond",serif;font:italic 600 clamp(28px,min(9.2vw,5.6svh),58px)/1.1 "EB Garamond",serif;color:#fff8ea;margin:.6vh 0 0!important;margin:.6svh 0 0!important;white-space:nowrap}
+.cv-names span{display:inline-block;animation:cvWord 1s cubic-bezier(.2,.7,.2,1) both}
+.cv-names .amp{color:var(--goldl);margin:0 .18em;animation-delay:2s}
+.cv-names span:first-child{animation-delay:1.8s}.cv-names span:last-child{animation-delay:2.2s}
+.cv-line{width:min(240px,60vw);height:1px;margin:1.4vh 0!important;margin:1.4svh 0!important;background:linear-gradient(90deg,transparent,var(--goldl),transparent);animation:cvLine 1s ease 2.5s both}
+.cv-date{font:600 clamp(17px,2.5vh,22px)/1.3 Cinzel,Georgia,serif;font:600 clamp(17px,2.5svh,22px)/1.3 Cinzel,Georgia,serif;letter-spacing:.18em;color:var(--goldl);animation:cvUp .8s ease 2.7s both}
+.cv-tap{margin-top:2.2vh!important;margin-top:2.2svh!important;font:500 15px/1.4 "EB Garamond",serif;color:#cdd3ea;background:none;border:0;padding:6px 10px;cursor:pointer;animation:cvFade .8s ease 3.2s both,cvBlink 2.4s ease-in-out 4s infinite}
+/* exit: photo flies toward the viewer, everything dissolves into the page */
+.cover.out{pointer-events:none;animation:cvOut 1.2s cubic-bezier(.6,0,.3,1) both}
+.cover.out .cv>*:not(.cv-photo){animation:cvAway .6s ease both!important}
+.cover.out .cv-photo{animation:cvZoom 1.2s cubic-bezier(.6,0,.3,1) both}
+html.opening .hero{animation:zoomin 1.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cvFade{from{opacity:0}}
+@keyframes cvGlow{from{opacity:.6;scale:.92}to{opacity:1;scale:1.05}}
+@keyframes cvPop{from{opacity:0;transform:scale(.4)}}
+@keyframes cvUp{from{opacity:0;transform:translateY(14px)}}
+@keyframes cvFrame{from{opacity:0;transform:translateY(24px) scale(.94)}}
+@keyframes cvReveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes cvKen{from{transform:scale(1.25)}to{transform:scale(1.04)}}
+@keyframes cvShine{from{left:-60%}to{left:130%}}
+@keyframes cvWord{from{opacity:0;transform:translateY(18px);filter:blur(8px)}}
+@keyframes cvLine{from{transform:scaleX(0);opacity:0}}
+@keyframes cvBlink{50%{opacity:.45}}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-105vh) scale(1.1)}}
+@keyframes cvAway{to{opacity:0;transform:translateY(-10px);filter:blur(4px)}}
+@keyframes cvZoom{to{transform:scale(2.2);opacity:0;filter:blur(6px)}}
+@keyframes cvOut{0%,35%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes zoomin{from{transform:scale(1.08);filter:blur(4px)}to{transform:none;filter:none}}
 html.cover-on .hero .in>*,html.cover-on .hero .med{animation-play-state:paused!important}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(230,201,131,.45)}50%{box-shadow:0 0 0 14px rgba(230,201,131,0)}}
+@media (prefers-reduced-motion:reduce){.cv *,.cover::before{animation:none!important}}
 /* floating music button */
 .mbtn{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:var(--green2);color:var(--goldl);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(20,36,94,.35)}
 .mbtn[hidden]{display:none}
-.mbtn.ask{animation:ring 1.8s ease-out infinite}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(230,201,131,.7),0 4px 14px rgba(20,36,94,.35)}100%{box-shadow:0 0 0 16px rgba(230,201,131,0),0 4px 14px rgba(20,36,94,.35)}}
-.mtip{position:fixed;z-index:20;right:calc(max(16px,env(safe-area-inset-right)) + 62px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 12px);background:var(--green2);color:var(--goldl);border:1px solid var(--gold);border-radius:999px;padding:4px 14px;font:600 15px/1.4 "EB Garamond",serif;box-shadow:0 4px 14px rgba(20,36,94,.3);pointer-events:none;transition:opacity .4s}
-.mtip[hidden]{display:block;opacity:0}
 .mbtn svg{width:24px;height:24px}
-.mbtn.playing svg{animation:spin 6s linear infinite}
-.mbtn .off{display:none}.mbtn:not(.playing) .on{display:none}.mbtn:not(.playing) .off{display:block}
+.mbtn.playing .on{animation:spin 6s linear infinite}
+.mbtn .off{display:none}.mbtn.muted .on{display:none}.mbtn.muted .off{display:block}
 @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="coverNames">
-  <div class="door l"></div><div class="door r"></div>
-  <div class="box">
-    <div class="med" lang="pa" data-c="hero.symbol"></div>
+  <div class="cv-glow" aria-hidden="true"></div>
+  <div class="sparks" id="sparks" aria-hidden="true"></div>
+  <div class="cv">
+    <div class="med" lang="pa" data-c="hero.symbol">ੴ</div>
     <p class="dear" id="dear" hidden></p>
     <p class="ipa" lang="pa" data-c="cover.invitedPa"></p>
+    <figure class="cv-photo"><div class="clip"><img id="coverImg" src="images/couple.jpg" alt=""></div></figure>
     <p class="ien" data-c="cover.invited"></p>
-    <p class="names stack" id="coverNames"><span data-c="couple.groom"></span><span class="amp">&amp;</span><span data-c="couple.bride"></span></p>
-    <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
-    <button class="btn open" id="openBtn" type="button" data-c="cover.button">Open Invitation</button>
-    <div class="bar-wrap" id="coverBar" aria-hidden="true"><i></i></div>
-    <p class="hint" id="coverHint" data-c="cover.hint"></p>
+    <p class="cv-names" id="coverNames"><span data-c="couple.groom"></span><span class="amp">&amp;</span><span data-c="couple.bride"></span></p>
+    <div class="cv-line" aria-hidden="true"></div>
+    <p class="cv-date" data-c="cover.date"></p>
+    <button class="cv-tap" id="openBtn" type="button" data-c="cover.tapHint">Tap anywhere to open</button>
   </div>
 </div>
-<script>/* fallback so the cover always opens, even if content.json fails to load */
+<script>/* fallback so the landing screen always goes away, even if content.json fails to load */
 { const bail = () => { const c = document.getElementById('cover'); if (c && !c.dataset.ready) { document.documentElement.classList.remove('cover-on'); c.remove(); } };
-  document.getElementById('openBtn').onclick = bail; setTimeout(bail, 8000); }</script>
+  document.getElementById('cover').onclick = bail; setTimeout(bail, 9000);
+  /* gold sparkles rising */
+  document.getElementById('sparks').innerHTML = Array.from({length: 26}, (_, i) =>
+    `<i style="left:${(i * 37) % 100}%;animation-duration:${(6 + (i * 7) % 6)}s;animation-delay:${((i * 13) % 50) / 10}s;transform:scale(${.6 + (i % 4) * .2})"></i>`).join(''); }</script>
 <audio id="bgm" loop preload="auto"></audio>
-<p class="mtip" id="mtip" hidden>Tap for music ♪</p>
-<button class="mbtn" id="mbtn" type="button" aria-label="Music on or off" hidden>
+<button class="mbtn" id="mbtn" type="button" aria-label="Turn music off" hidden>
   <svg class="on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
   <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/><path d="M3 3l18 18"/></svg>
 </button>
@@ -532,88 +552,91 @@ footer p{margin:6px 0;font-size:17px}
   const guest = new URLSearchParams(location.search).get('to');
   if (guest) { el('dear').textContent = `${C.cover.dear || 'Dear'} ${guest.slice(0, 60)},`; el('dear').hidden = false; }
 
-  /* music is always on: we try to play straight away; browsers block sound until the guest
-     taps the page, so if blocked it starts on the very first tap anywhere (and keeps trying). */
-  const audio = el('bgm'), mbtn = el('mbtn'), mtip = el('mtip'), M = C.music || {};
-  let wanted = true;                       // false only when the guest presses mute
+  /* music is ON by default; only the guest can switch it off with the button.
+     Browsers refuse sound until the page is tapped, so we try straight away and then
+     on every tap/click/key until it plays. */
+  const audio = el('bgm'), mbtn = el('mbtn'), M = C.music || {};
+  let musicOn = true;                                   // becomes false only when the guest mutes
   const target = Math.min(1, Math.max(0, +M.volume || .6));
   let fadeT;
   const fadeIn = () => { clearInterval(fadeT); audio.volume = 0; fadeT = setInterval(() => { audio.volume = Math.min(target, audio.volume + target / 20); if (audio.volume >= target) clearInterval(fadeT); }, 100); };
-  const blocked = on => { mbtn.classList.toggle('ask', on); mtip.hidden = !on; };
-  const play = () => audio.play()
-    .then(() => { mbtn.classList.add('playing'); blocked(false); fadeIn(); return true; })
-    .catch(() => { mbtn.classList.remove('playing'); return false; });
-  const pause = () => { wanted = false; audio.pause(); mbtn.classList.remove('playing'); blocked(false); };
-  // events that count as a real tap for the browser's sound rules (touchstart / scrolling do not)
-  const GESTURES = ['pointerup', 'touchend', 'click', 'keydown'];
-  const onGesture = e => {
-    if (mbtn.contains(e.target)) return;                 // the music button handles itself
-    if (!wanted || !audio.paused) return;
-    play().then(ok => { if (ok) GESTURES.forEach(k => removeEventListener(k, onGesture, true)); });
+  const showState = () => {
+    mbtn.classList.toggle('muted', !musicOn);
+    mbtn.classList.toggle('playing', musicOn && !audio.paused);
+    mbtn.setAttribute('aria-label', musicOn ? 'Turn music off' : 'Turn music on');
   };
+  const play = () => audio.play().then(() => { fadeIn(); showState(); return true; }).catch(() => { showState(); return false; });
+  const tryMusic = () => { if (musicOn && audio.paused) play(); };
   if (M.file) {
     audio.src = M.file;
-    audio.addEventListener('error', () => { mbtn.hidden = true; blocked(false); });
-    mbtn.onclick = () => { if (audio.paused) { wanted = true; play(); } else pause(); };
-    GESTURES.forEach(k => addEventListener(k, onGesture, {capture: true, passive: true}));
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) audio.pause();
-      else if (wanted) audio.play().catch(() => {});
-    });
-    play();                                              // works where the browser allows it
+    audio.addEventListener('error', () => { mbtn.hidden = true; });
+    audio.addEventListener('playing', showState);
+    mbtn.onclick = e => { e.stopPropagation(); musicOn = !musicOn; if (musicOn) play(); else { audio.pause(); showState(); } };
+    // every event a browser accepts as a real tap
+    ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click', 'keydown'].forEach(k =>
+      addEventListener(k, e => { if (!mbtn.contains(e.target)) tryMusic(); }, {capture: true, passive: true}));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) audio.pause(); else tryMusic(); });
+    showState();
+    tryMusic();
   }
 
-  /* slow automatic scroll through the page; any touch, wheel, key or manual scroll stops it */
-  const A = Object.assign({enabled: true, openAfterSeconds: 3.5, startAfterSeconds: 2.5, speed: 50}, C.autoScroll || {});
+  /* slow automatic scroll. A touch, wheel, key or manual scroll pauses it;
+     it carries on by itself after a few quiet seconds. */
+  const A = Object.assign({enabled: true, openAfterSeconds: 5, startAfterSeconds: 2, speed: 65, resumeAfterSeconds: 5}, C.autoScroll || {});
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const autoScroll = () => {
-    if (!A.enabled || reduceMotion) return;
-    const root = document.documentElement, kinds = ['touchstart', 'pointerdown', 'wheel', 'keydown'];
-    let stopped = false, pos = scrollY, expected = scrollY, last = 0, t0 = 0;
-    const stop = () => {
-      if (stopped) return; stopped = true;
-      root.style.scrollBehavior = '';
-      kinds.forEach(k => removeEventListener(k, stop, true));
-    };
-    kinds.forEach(k => addEventListener(k, stop, {capture: true, passive: true}));
-    root.style.scrollBehavior = 'auto';
+  const scroller = (() => {
+    const root = document.documentElement;
+    let running = false, pos = 0, expected = 0, last = 0, t0 = 0, resumeT, started = false;
+    const atEnd = () => scrollY >= root.scrollHeight - innerHeight - 2;
     const step = t => {
-      if (stopped) return;
-      if (!t0) { t0 = last = t; }
-      if (Math.abs(scrollY - expected) > 3) return stop();       // the guest scrolled themselves
+      if (!running) return;
+      if (!t0) t0 = last = t;
+      if (Math.abs(scrollY - expected) > 3) return pause();          // the guest moved the page
       const dt = Math.min(64, t - last) / 1000; last = t;
-      const e = Math.min(1, (t - t0) / 2500), easeIn = e * e * (3 - 2 * e);  // soft start
+      const e = Math.min(1, (t - t0) / 1800), easeIn = e * e * (3 - 2 * e);     // soft start
       const max = root.scrollHeight - innerHeight;
-      const easeOut = Math.min(1, .15 + (max - pos) / 500);                 // soft landing at the end
+      const easeOut = Math.min(1, .15 + (max - pos) / 500);                     // soft landing
       pos += A.speed * easeIn * easeOut * dt;
-      if (pos >= max - .5) { scrollTo(0, max); return stop(); }
+      if (pos >= max - .5) { scrollTo(0, max); running = false; root.style.scrollBehavior = ''; return; }
       scrollTo(0, pos); expected = scrollY;
       requestAnimationFrame(step);
     };
-    requestAnimationFrame(step);
-  };
+    const start = () => {
+      if (running || atEnd()) return;
+      running = true; t0 = 0; pos = expected = scrollY;
+      root.style.scrollBehavior = 'auto';
+      requestAnimationFrame(step);
+    };
+    const pause = () => {
+      running = false; root.style.scrollBehavior = '';
+      clearTimeout(resumeT);
+      if (started) resumeT = setTimeout(start, A.resumeAfterSeconds * 1000);
+    };
+    const poke = () => { if (started) pause(); };              // any interaction: pause / restart the wait
+    ['touchstart', 'touchmove', 'pointerdown', 'wheel', 'keydown'].forEach(k => addEventListener(k, poke, {capture: true, passive: true}));
+    addEventListener('scroll', () => { if (started && !running) poke(); }, {passive: true});
+    return {begin() { if (!A.enabled || reduceMotion) return; started = true; start(); }};
+  })();
 
-  /* the cover opens by itself after a few seconds (or straight away on tap) */
+  /* landing screen: plays its intro, then zooms away into the page (or straight away on tap) */
   const cover = el('cover'), root = document.documentElement;
+  if (C.hero.photo) el('coverImg').src = C.hero.photo;
   cover.dataset.ready = '1';
   let opened = false, openTimer;
   const openInvite = () => {
     if (opened) return; opened = true; clearTimeout(openTimer);
-    if (M.file) { mbtn.hidden = false; if (wanted && audio.paused) play().then(ok => blocked(!ok)); }
+    tryMusic();
+    if (M.file) mbtn.hidden = false;
     scrollTo(0, 0);
     root.classList.add('opening');
     cover.classList.add('out');
     root.classList.remove('cover-on');
-    setTimeout(() => { cover.remove(); root.classList.remove('opening'); }, 1900);
-    setTimeout(autoScroll, 1750 + A.startAfterSeconds * 1000);
+    setTimeout(() => { cover.remove(); root.classList.remove('opening'); }, 1300);
+    setTimeout(scroller.begin, 1300 + A.startAfterSeconds * 1000);
   };
-  el('openBtn').onclick = openInvite;
-  el('openBtn').focus({preventScroll: true});
-  const wait = Math.max(0, +A.openAfterSeconds || 0) * 1000;
-  const bar = el('coverBar');
-  bar.querySelector('i').style.transitionDuration = wait + 'ms';
-  requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add('go')));
-  openTimer = setTimeout(openInvite, wait);
+  cover.onclick = openInvite;
+  el('openBtn').onclick = e => { e.stopPropagation(); openInvite(); };
+  openTimer = setTimeout(openInvite, Math.max(0, +A.openAfterSeconds || 0) * 1000);
 })();
 </script>
 </body>
