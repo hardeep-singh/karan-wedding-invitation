@@ -4,6 +4,17 @@
     "groom": "Karanjeet",
     "bride": "Navneet"
   },
+  "cover": {
+    "invitedPa": "ਆਪ ਜੀ ਨੂੰ ਸੱਦਾ ਹੈ",
+    "invited": "You are invited to the wedding of",
+    "dear": "Dear",
+    "button": "Open Invitation",
+    "hint": "Tap to open · with music"
+  },
+  "music": {
+    "file": "",
+    "volume": 0.6
+  },
   "hero": {
     "symbol": "ੴ",
     "headingPa": " ",
