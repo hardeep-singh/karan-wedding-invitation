@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14245e">
+<meta name="format-detection" content="telephone=no">
 <title>Wedding Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +19,8 @@
 :root{color-scheme:light;--bg:#fbf5e6;--parch:#f8efd9;--parch2:#f0e5c8;--ink:#1d2a55;--soft:#545a72;--maroon:#22388f;--maroon2:#172766;--green:#1e3280;--green2:#14245e;--gold:#b8923e;--gold2:#8f6d24;--goldl:#e6c983;--line:#e3d3a8;--card:#fffcf3}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-tap-highlight-color:rgba(184,146,62,.2);background:var(--bg);color:var(--ink);font:18px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
 [lang=pa]{font-family:"Mukta Mahee","Noto Sans Gurmukhi",sans-serif}
 h2{font:600 clamp(26px,3.6vw,38px)/1.2 Cinzel,Georgia,serif;color:var(--maroon);margin:0 0 .3em;text-align:center;text-wrap:balance}
 h2 [lang=pa],h3 [lang=pa]{font-size:.6em;font-weight:500;color:var(--gold2);display:block;margin-top:4px}
@@ -29,6 +32,16 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font:600 17px "EB Garamond",serif;text-decoration:none;border:1.5px solid var(--gold);cursor:pointer;transition:background .2s,color .2s}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* ---------- phones ---------- */
+@media(max-width:600px){
+  html{scroll-padding-top:56px}
+  body{font-size:17px}
+  nav{justify-content:center;padding:6px 12px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  nav .mono{display:none}
+  nav ul{gap:0 22px;justify-content:center}
+  nav ul a{padding:10px 2px;font-size:17px}
+  .band{padding:44px 16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+}
 </style>
 </head>
 <body>
@@ -61,9 +74,21 @@ nav ul a:hover{color:var(--goldl)}
 .sc{font:600 clamp(14px,1.9vw,18px)/1.5 Cinzel,Georgia,serif;color:var(--ink);letter-spacing:.04em;margin:6px 0 4px}
 .names{font:italic 600 clamp(40px,7vw,74px)/1.08 "EB Garamond",serif;color:var(--maroon);margin:4px 0}
 .names .amp{color:var(--gold)}
+.names.stack>span{display:block}
+.names.stack .amp{font-size:.7em;line-height:1.1;margin:2px 0}
 .count{display:flex;justify-content:center;gap:clamp(12px,3.4vw,34px);margin:4px 0 18px;flex-wrap:wrap}
 .count div{min-width:58px}
-@media(max-width:480px){.count{gap:8px}.count div{min-width:50px}.count span{font-size:14px}}
+@media(max-width:600px){
+  .hero{padding:78px 40px 0}
+  .names{font-size:clamp(40px,12vw,52px)}
+  .photo{width:min(300px,100%);padding:6px;margin-bottom:20px}
+  .count{flex-wrap:nowrap;gap:6px;margin-bottom:16px}
+  .count div{min-width:0;flex:1 1 0}
+  .count b{font-size:clamp(26px,8.5vw,34px)}
+  .count span{font-size:13px}
+  .hero .in .btn{display:flex;width:min(236px,100%);margin:8px auto 0}
+  .palki{width:min(300px,100%)}
+}
 .count b{display:block;font:600 clamp(30px,5vw,42px)/1 Cinzel,serif;font-variant-numeric:tabular-nums;color:var(--maroon)}
 .count span{font-size:16px;color:var(--soft)}
 .hero .btn{background:var(--maroon);color:#fffaf0;border-color:var(--maroon);margin:4px}
@@ -72,7 +97,7 @@ nav ul a:hover{color:var(--goldl)}
 .hero .btn.ghost:hover{background:rgba(184,146,62,.14)}
 .photo{width:min(380px,100%);margin:6px auto 22px;padding:8px;background:#fffaf0;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px;border-radius:50% 50% 10px 10px/22% 22% 10px 10px}
 .photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:50% 50% 6px 6px/21% 21% 6px 6px}
-.photo[hidden]{display:none}
+.photo[hidden],.in [hidden]{display:none}
 .palki{display:block;width:min(440px,100%);height:auto;margin:20px auto 0}
 /* animations */
 .sway{transform-box:view-box;transform-origin:0 0;animation:sway 7s ease-in-out infinite}
@@ -99,7 +124,7 @@ html.js .rv.on{opacity:1;transform:none}
     <div class="med" lang="pa" data-c="hero.symbol"></div>
     <p class="pa" lang="pa" data-c="hero.headingPa"></p>
     <p class="sc" data-c="hero.subtitle"></p>
-    <h1 class="names"><span data-c="couple.groom"></span> <span class="amp">&amp;</span> <span data-c="couple.bride"></span></h1>
+    <h1 class="names stack"><span data-c="couple.groom"></span><span class="amp">&amp;</span><span data-c="couple.bride"></span></h1>
     <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
     <figure class="photo" id="photo" hidden><img id="photoImg" alt="" width="1024" height="1280"></figure>
     <div class="count" id="count">
@@ -129,6 +154,7 @@ html.js .rv.on{opacity:1;transform:none}
 .inv .small{color:var(--soft);font-size:16.5px}
 .inv [lang=pa] p{font-size:17px;line-height:1.75}
 @media(max-width:780px){.inv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.inv article{padding:26px 18px}.inv .big{font-size:31px}.inv [lang=pa] .big{font-size:27px}.inv .who{font-size:21px}}
 </style>
 <section class="band" id="invite">
   <div class="wrap">
@@ -182,6 +208,7 @@ html.js .rv.on{opacity:1;transform:none}
 .venue .vpa{font:500 18px/1.5 "Mukta Mahee",sans-serif;color:var(--ink)}
 .venue a{color:var(--maroon);font-weight:600}
 @media(max-width:760px){.prog-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sched li{gap:14px}.sched time{font-size:28px;min-width:3.2em}.sched b{font-size:19px}.venue{padding:24px 18px}}
 </style>
 <section class="band prog" id="programme">
   <div class="wrap">
@@ -238,6 +265,15 @@ html.js .rv.on{opacity:1;transform:none}
 .fam{font:600 24px/1.4 "EB Garamond",serif;margin:0}
 .fam+p{font:500 18px/1.6 "Mukta Mahee",sans-serif;color:#e8dcc0;margin:4px 0 0}
 @media(max-width:780px){.c-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .contact .box{padding:24px 18px}
+  .contact li{padding:6px 0;font-size:18px;line-height:1.35}
+  .contact li [lang=pa]{display:block;margin:2px 0 0}
+  .phones{gap:16px}
+  .phone{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .phone .num{grid-column:1/-1;min-width:0}
+  .phone a{width:100%}
+}
 </style>
 <section class="band contact" id="contact">
   <div class="wrap">
@@ -259,8 +295,8 @@ html.js .rv.on{opacity:1;transform:none}
 </section>
 
 <style>
-footer{background:var(--maroon2);color:#ecdcc4;text-align:center;padding:42px max(5vw,16px);border-top:3px solid var(--gold)}
-footer .names{font-size:34px;color:var(--goldl)}
+footer{background:var(--maroon2);color:#ecdcc4;text-align:center;padding:42px max(5vw,16px) max(42px,env(safe-area-inset-bottom));border-top:3px solid var(--gold)}
+footer .names{font-size:clamp(28px,8vw,34px);color:var(--goldl)}
 footer p{margin:6px 0;font-size:17px}
 </style>
 <footer>
@@ -285,7 +321,7 @@ footer p{margin:6px 0;font-size:17px}
   else C = await fetch('content.json', {cache: 'no-cache'}).then(r => r.json());
 
   document.title = C.pageTitle || document.title;
-  document.querySelectorAll('[data-c]').forEach(n => { n.innerHTML = txt(get(C, n.dataset.c)); });
+  document.querySelectorAll('[data-c]').forEach(n => { const v = get(C, n.dataset.c); n.innerHTML = txt(v); n.hidden = !String(v ?? '').trim(); });
 
   if (C.hero.photo) {
     el('photoImg').src = C.hero.photo;
