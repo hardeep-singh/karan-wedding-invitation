@@ -65,13 +65,26 @@ a{color:inherit}
 </head>
 <body>
 <style>
-/* ---------- opening cover: tap to open (also starts the music) ---------- */
+/* ---------- opening cover: opens by itself (or on tap) like two doors ---------- */
 .cover{display:none}
 html.cover-on{overflow:hidden}
-html.cover-on .cover{display:grid}
-.cover{position:fixed;inset:0;z-index:50;place-items:center;padding:24px;padding-bottom:max(24px,env(safe-area-inset-bottom));background:var(--green2);color:var(--parch);text-align:center;transition:opacity .9s ease,transform .9s ease,visibility 0s .9s}
-.cover::before{content:"";position:absolute;inset:14px;border:1.5px solid var(--gold);outline:1px solid rgba(230,201,131,.4);outline-offset:-9px;border-radius:8px;pointer-events:none}
-.cover.out{opacity:0;transform:scale(1.06);visibility:hidden}
+html.cover-on .cover,.cover.out{display:grid}
+.cover{position:fixed;inset:0;z-index:50;place-items:center;padding:24px;padding-bottom:max(24px,env(safe-area-inset-bottom));color:var(--parch);text-align:center;overflow:hidden}
+.door{position:absolute;top:0;bottom:0;width:50.5%;background:var(--green2);transition:transform 1.4s cubic-bezier(.75,0,.2,1) .35s;will-change:transform}
+.door.l{left:0;box-shadow:inset -2px 0 0 var(--gold)}.door.r{right:0;box-shadow:inset 2px 0 0 var(--gold)}
+.door::before{content:"";position:absolute;top:14px;bottom:14px;border:1.5px solid var(--gold);pointer-events:none}
+.door::after{content:"";position:absolute;top:22px;bottom:22px;border:1px solid rgba(230,201,131,.4);pointer-events:none}
+.door.l::before{left:14px;right:0;border-right:0;border-radius:8px 0 0 8px}.door.l::after{left:22px;right:0;border-right:0;border-radius:5px 0 0 5px}
+.door.r::before{right:14px;left:0;border-left:0;border-radius:0 8px 8px 0}.door.r::after{right:22px;left:0;border-left:0;border-radius:0 5px 5px 0}
+.cover.out .door.l{transform:translateX(-101%)}.cover.out .door.r{transform:translateX(101%)}
+.cover .box{transition:opacity .5s ease,transform .6s ease}
+.cover.out .box{opacity:0;transform:scale(.94)}
+.cover.gone{visibility:hidden}
+.bar-wrap{width:min(220px,70%);height:2px;margin:18px auto 0;background:rgba(230,201,131,.25);border-radius:2px;overflow:hidden}
+.bar-wrap i{display:block;height:100%;width:0;background:var(--goldl);transition:width linear}
+.bar-wrap.go i{width:100%}
+html.opening .hero{animation:zoomin 1.9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zoomin{from{transform:scale(1.07)}to{transform:none}}
 .cover .box{position:relative;max-width:520px}
 .cover .med{background:transparent;color:var(--goldl);border-color:var(--goldl);outline-color:var(--goldl)}
 .cover .ipa{font:500 22px/1.5 "Mukta Mahee",sans-serif;color:var(--goldl);margin:0}
@@ -82,8 +95,8 @@ html.cover-on .cover{display:grid}
 .cover .orn{margin:12px auto 24px}
 .cover .open{background:var(--gold);color:#fffaf0;border-color:var(--goldl);font-size:19px;min-height:54px;padding:0 34px;animation:pulse 2.4s ease-in-out infinite}
 .cover .open:hover{background:var(--gold2)}
-.cover .hint{font-size:15px;color:#cdd3ea;margin:14px 0 0}
-html.cover-on .hero .in>*,html.cover-on .med{animation-play-state:paused!important}
+.cover .hint{font-size:15px;color:#cdd3ea;margin:8px 0 0}
+html.cover-on .hero .in>*,html.cover-on .hero .med{animation-play-state:paused!important}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(230,201,131,.45)}50%{box-shadow:0 0 0 14px rgba(230,201,131,0)}}
 /* floating music button */
 .mbtn{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:var(--green2);color:var(--goldl);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(20,36,94,.35)}
@@ -94,6 +107,7 @@ html.cover-on .hero .in>*,html.cover-on .med{animation-play-state:paused!importa
 @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="coverNames">
+  <div class="door l"></div><div class="door r"></div>
   <div class="box">
     <div class="med" lang="pa" data-c="hero.symbol"></div>
     <p class="dear" id="dear" hidden></p>
@@ -102,11 +116,13 @@ html.cover-on .hero .in>*,html.cover-on .med{animation-play-state:paused!importa
     <p class="names stack" id="coverNames"><span data-c="couple.groom"></span><span class="amp">&amp;</span><span data-c="couple.bride"></span></p>
     <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
     <button class="btn open" id="openBtn" type="button" data-c="cover.button">Open Invitation</button>
+    <div class="bar-wrap" id="coverBar" aria-hidden="true"><i></i></div>
     <p class="hint" id="coverHint" data-c="cover.hint"></p>
   </div>
 </div>
 <script>/* fallback so the cover always opens, even if content.json fails to load */
-document.getElementById('openBtn').onclick = () => { document.documentElement.classList.remove('cover-on'); document.getElementById('cover').remove(); };</script>
+{ const bail = () => { const c = document.getElementById('cover'); if (c && !c.dataset.ready) { document.documentElement.classList.remove('cover-on'); c.remove(); } };
+  document.getElementById('openBtn').onclick = bail; setTimeout(bail, 8000); }</script>
 <audio id="bgm" loop preload="none"></audio>
 <button class="mbtn" id="mbtn" type="button" aria-label="Music on or off" hidden>
   <svg class="on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
@@ -511,14 +527,23 @@ footer p{margin:6px 0;font-size:17px}
   const guest = new URLSearchParams(location.search).get('to');
   if (guest) { el('dear').textContent = `${C.cover.dear || 'Dear'} ${guest.slice(0, 60)},`; el('dear').hidden = false; }
 
-  /* music: starts when the guest taps "Open Invitation" (browsers block sound before a tap) */
+  /* music: browsers only allow sound after the guest touches the page.
+     We try to play when the invitation opens; if blocked, it starts on the first touch. */
   const audio = el('bgm'), mbtn = el('mbtn'), M = C.music || {};
   let wanted = false;
   const target = Math.min(1, Math.max(0, +M.volume || .6));
   const fadeIn = () => { audio.volume = 0; const t = setInterval(() => { audio.volume = Math.min(target, audio.volume + target / 20); if (audio.volume >= target) clearInterval(t); }, 100); };
-  const play = () => { wanted = true; audio.play().then(() => { mbtn.classList.add('playing'); fadeIn(); }).catch(() => mbtn.classList.remove('playing')); };
+  const play = () => { wanted = true; return audio.play().then(() => { mbtn.classList.add('playing'); fadeIn(); return true; }).catch(() => { mbtn.classList.remove('playing'); return false; }); };
   const pause = () => { wanted = false; audio.pause(); mbtn.classList.remove('playing'); };
-  if (!M.file) el('coverHint').hidden = true;
+  const playOnFirstTouch = () => {
+    const kinds = ['pointerdown', 'touchstart', 'keydown'];
+    const go = e => {
+      kinds.forEach(k => removeEventListener(k, go, true));
+      if (mbtn.contains(e.target)) return;          // the music button handles itself
+      if (wanted && audio.paused) play();
+    };
+    kinds.forEach(k => addEventListener(k, go, {capture: true, passive: true}));
+  };
   if (M.file) {
     audio.src = M.file;
     audio.addEventListener('error', () => { mbtn.hidden = true; });
@@ -529,15 +554,57 @@ footer p{margin:6px 0;font-size:17px}
     });
   }
 
-  const cover = el('cover');
+  /* slow automatic scroll through the page; any touch, wheel, key or manual scroll stops it */
+  const A = Object.assign({enabled: true, openAfterSeconds: 3.5, startAfterSeconds: 2.5, speed: 50}, C.autoScroll || {});
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const autoScroll = () => {
+    if (!A.enabled || reduceMotion) return;
+    const root = document.documentElement, kinds = ['touchstart', 'pointerdown', 'wheel', 'keydown'];
+    let stopped = false, pos = scrollY, expected = scrollY, last = 0, t0 = 0;
+    const stop = () => {
+      if (stopped) return; stopped = true;
+      root.style.scrollBehavior = '';
+      kinds.forEach(k => removeEventListener(k, stop, true));
+    };
+    kinds.forEach(k => addEventListener(k, stop, {capture: true, passive: true}));
+    root.style.scrollBehavior = 'auto';
+    const step = t => {
+      if (stopped) return;
+      if (!t0) { t0 = last = t; }
+      if (Math.abs(scrollY - expected) > 3) return stop();       // the guest scrolled themselves
+      const dt = Math.min(64, t - last) / 1000; last = t;
+      const e = Math.min(1, (t - t0) / 2500), easeIn = e * e * (3 - 2 * e);  // soft start
+      const max = root.scrollHeight - innerHeight;
+      const easeOut = Math.min(1, .15 + (max - pos) / 500);                 // soft landing at the end
+      pos += A.speed * easeIn * easeOut * dt;
+      if (pos >= max - .5) { scrollTo(0, max); return stop(); }
+      scrollTo(0, pos); expected = scrollY;
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  /* the cover opens by itself after a few seconds (or straight away on tap) */
+  const cover = el('cover'), root = document.documentElement;
+  cover.dataset.ready = '1';
+  let opened = false, openTimer;
   const openInvite = () => {
-    if (M.file) { mbtn.hidden = false; play(); }
+    if (opened) return; opened = true; clearTimeout(openTimer);
+    if (M.file) { mbtn.hidden = false; play().then(ok => { if (!ok) playOnFirstTouch(); }); }
+    scrollTo(0, 0);
+    root.classList.add('opening');
     cover.classList.add('out');
-    document.documentElement.classList.remove('cover-on');
-    setTimeout(() => cover.remove(), 950);
+    root.classList.remove('cover-on');
+    setTimeout(() => { cover.remove(); root.classList.remove('opening'); }, 1900);
+    setTimeout(autoScroll, 1750 + A.startAfterSeconds * 1000);
   };
   el('openBtn').onclick = openInvite;
   el('openBtn').focus({preventScroll: true});
+  const wait = Math.max(0, +A.openAfterSeconds || 0) * 1000;
+  const bar = el('coverBar');
+  bar.querySelector('i').style.transitionDuration = wait + 'ms';
+  requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add('go')));
+  openTimer = setTimeout(openInvite, wait);
 })();
 </script>
 </body>
