@@ -70,6 +70,9 @@ nav ul a:hover{color:var(--goldl)}
 .hero .btn:hover{background:var(--maroon2)}
 .hero .btn.ghost{background:transparent;color:var(--maroon);border-color:var(--gold)}
 .hero .btn.ghost:hover{background:rgba(184,146,62,.14)}
+.photo{width:min(380px,100%);margin:6px auto 22px;padding:8px;background:#fffaf0;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px;border-radius:50% 50% 10px 10px/22% 22% 10px 10px}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:50% 50% 6px 6px/21% 21% 6px 6px}
+.photo[hidden]{display:none}
 .palki{display:block;width:min(440px,100%);height:auto;margin:20px auto 0}
 /* animations */
 .sway{transform-box:view-box;transform-origin:0 0;animation:sway 7s ease-in-out infinite}
@@ -98,6 +101,7 @@ html.js .rv.on{opacity:1;transform:none}
     <p class="sc" data-c="hero.subtitle"></p>
     <h1 class="names"><span data-c="couple.groom"></span> <span class="amp">&amp;</span> <span data-c="couple.bride"></span></h1>
     <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
+    <figure class="photo" id="photo" hidden><img id="photoImg" alt="" width="1024" height="1280"></figure>
     <div class="count" id="count">
       <div><b id="cd-d">–</b><span>days</span></div>
       <div><b id="cd-h">–</b><span>hours</span></div>
@@ -282,6 +286,12 @@ footer p{margin:6px 0;font-size:17px}
 
   document.title = C.pageTitle || document.title;
   document.querySelectorAll('[data-c]').forEach(n => { n.innerHTML = txt(get(C, n.dataset.c)); });
+
+  if (C.hero.photo) {
+    el('photoImg').src = C.hero.photo;
+    el('photoImg').alt = C.hero.photoAlt || '';
+    el('photo').hidden = false;
+  }
 
   const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.venue.mapSearch || C.venue.name);
   document.querySelectorAll('[data-map]').forEach(a => a.href = mapUrl);

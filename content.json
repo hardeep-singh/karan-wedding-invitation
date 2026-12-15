@@ -8,6 +8,8 @@
     "symbol": "ੴ",
     "headingPa": "ਵਿਆਹ ਸੁਨੇਹੜਾ",
     "subtitle": "The Shubh Anand Karaj of",
+    "photo": "images/couple.jpg",
+    "photoAlt": "Karanjit and Navneet",
     "directionsButton": "Directions to venue",
     "calendarButton": "Add to calendar",
     "todayMessage": "is the day · ਅੱਜ ਸ਼ੁਭ ਦਿਨ ਹੈ"
@@ -62,8 +64,20 @@
     "dateLine": "Saturday, 6 February 2027",
     "dateLinePa": "ਦਿਨ ਸ਼ਨੀਵਾਰ 6 ਫਰਵਰੀ 2027",
     "events": [
-      { "time": "10:00", "ampm": "am", "name": "Shagun", "namePa": "ਸ਼ਗਨ", "note": "10:00 ਵਜੇ ਸਵੇਰੇ" },
-      { "time": "11:00", "ampm": "am", "name": "Party", "namePa": "ਪਾਰਟੀ", "note": "11:00 ਵਜੇ ਸਵੇਰੇ" }
+      {
+        "time": "10:00",
+        "ampm": "am",
+        "name": "Shagun",
+        "namePa": "ਸ਼ਗਨ",
+        "note": "10:00 ਵਜੇ ਸਵੇਰੇ"
+      },
+      {
+        "time": "11:00",
+        "ampm": "am",
+        "name": "Party",
+        "namePa": "ਪਾਰਟੀ",
+        "note": "11:00 ਵਜੇ ਸਵੇਰੇ"
+      }
     ]
   },
   "kids": {
@@ -78,13 +92,30 @@
     "welcomedByTitle": "Welcomed by",
     "welcomedByTitlePa": "ਸਵਾਗਤ ਕਰਤਾ",
     "welcomedBy": [
-      { "name": "S. Darshan Singh Josan", "namePa": "ਸ: ਦਰਸ਼ਨ ਸਿੰਘ ਜੋਸਨ" },
-      { "name": "S. Sheetal Singh Josan", "namePa": "ਸ: ਸ਼ੀਤਲ ਸਿੰਘ ਜੋਸਨ" },
-      { "name": "The entire Josan family", "namePa": "ਸਮੂਹ ਜੋਸਨ ਪਰਿਵਾਰ" }
+      {
+        "name": "S. Darshan Singh Josan",
+        "namePa": "ਸ: ਦਰਸ਼ਨ ਸਿੰਘ ਜੋਸਨ"
+      },
+      {
+        "name": "S. Sheetal Singh Josan",
+        "namePa": "ਸ: ਸ਼ੀਤਲ ਸਿੰਘ ਜੋਸਨ"
+      },
+      {
+        "name": "The entire Josan family",
+        "namePa": "ਸਮੂਹ ਜੋਸਨ ਪਰਿਵਾਰ"
+      }
     ],
     "phones": [
-      { "display": "94631 33122", "number": "+919463133122", "whatsapp": true },
-      { "display": "94639 77622", "number": "+919463977622", "whatsapp": true }
+      {
+        "display": "94631 33122",
+        "number": "+919463133122",
+        "whatsapp": true
+      },
+      {
+        "display": "94639 77622",
+        "number": "+919463977622",
+        "whatsapp": true
+      }
     ],
     "awaitingTitle": "Eagerly awaiting you",
     "awaitingTitlePa": "ਦਰਸ਼ਨ ਅਭਿਲਾਸ਼ੀ",
