@@ -562,18 +562,22 @@ footer p{margin:6px 0;font-size:17px}
   const fadeIn = () => { clearInterval(fadeT); audio.volume = 0; fadeT = setInterval(() => { audio.volume = Math.min(target, audio.volume + target / 20); if (audio.volume >= target) clearInterval(fadeT); }, 100); };
   const showState = () => {
     mbtn.classList.toggle('muted', !musicOn);
-    mbtn.classList.toggle('playing', musicOn && !audio.paused);
+    mbtn.classList.toggle('playing', musicOn && playing);
     mbtn.setAttribute('aria-label', musicOn ? 'Turn music off' : 'Turn music on');
   };
+  let playing = false;                                  // real state, from the audio element's events
   const play = () => audio.play().then(() => { fadeIn(); showState(); return true; }).catch(() => { showState(); return false; });
-  const tryMusic = () => { if (musicOn && audio.paused) play(); };
+  // no "is it paused?" check here: Safari keeps a refused play() pending for a moment,
+  // which would make us skip the very tap that is allowed to start the sound.
+  const tryMusic = () => { if (musicOn && !playing) play(); };
   if (M.file) {
     audio.src = M.file;
     audio.addEventListener('error', () => { mbtn.hidden = true; });
-    audio.addEventListener('playing', showState);
+    audio.addEventListener('playing', () => { playing = true; showState(); });
+    audio.addEventListener('pause', () => { playing = false; showState(); });
     mbtn.onclick = e => { e.stopPropagation(); musicOn = !musicOn; if (musicOn) play(); else { audio.pause(); showState(); } };
     // every event a browser accepts as a real tap
-    ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click', 'keydown'].forEach(k =>
+    ['touchend', 'pointerup', 'mousedown', 'click', 'keydown'].forEach(k =>
       addEventListener(k, e => { if (!mbtn.contains(e.target)) tryMusic(); }, {capture: true, passive: true}));
     document.addEventListener('visibilitychange', () => { if (document.hidden) audio.pause(); else tryMusic(); });
     showState();
