@@ -9,12 +9,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Mukta+Mahee:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a Sikh Anand Karaj, regal, calm and bright
-   IDEA a royal-blue stage: velvet curtains and swag, gold fringe, blue and cream roses, cream backdrop
+   IDEA colours taken from the couple's photo: red dupatta curtains, gold embroidery fringe,
+        turquoise turban accents, mint hoodie band, red and blush roses, warm ivory backdrop
    PICTURE curtains framing the names, a golden palki sahib with flowers beneath
-   COLOUR flat and classic: cream #fbf5e6, royal blue #22388f, navy ink #1d2a55, gold #b8923e; no gradients
+   COLOUR flat: ivory #fbf4e6, crimson #a8162a, turquoise #17709f/#2b9bd6, mint #d7f0ee, gold #c39a45; no gradients
    TYPE Cinzel small caps for headings, EB Garamond for names and text, Mukta Mahee for Punjabi
    LAYOUT laptop: curtains at both sides, content centred; phone: narrow curtains, content in the middle */
-:root{color-scheme:light;--bg:#fbf5e6;--parch:#f8efd9;--parch2:#f0e5c8;--ink:#1d2a55;--soft:#545a72;--maroon:#22388f;--maroon2:#172766;--green:#1e3280;--green2:#14245e;--gold:#b8923e;--gold2:#8f6d24;--goldl:#e6c983;--line:#e3d3a8;--card:#fffcf3}
+:root{color-scheme:light;--bg:#fbf4e6;--parch:#fdf3e3;--parch2:#e3f3f1;--ink:#3b1c1f;--soft:#6c5754;--maroon:#a8162a;--maroon2:#7a0f1e;--green:#17709f;--green2:#6e0d1b;--gold:#c39a45;--gold2:#8a6420;--goldl:#ecd08a;--line:#ead6ad;--card:#fffcf5;--teal:#2b9bd6;--mint:#d7f0ee}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
@@ -65,11 +66,11 @@ nav ul a:hover{color:var(--goldl)}
 .count div{min-width:58px}
 @media(max-width:480px){.count{gap:8px}.count div{min-width:50px}.count span{font-size:14px}}
 .count b{display:block;font:600 clamp(30px,5vw,42px)/1 Cinzel,serif;font-variant-numeric:tabular-nums;color:var(--maroon)}
-.count span{font-size:16px;color:var(--soft)}
+.count span{font-size:16px;color:var(--green)}
 .hero .btn{background:var(--maroon);color:#fffaf0;border-color:var(--maroon);margin:4px}
 .hero .btn:hover{background:var(--maroon2)}
-.hero .btn.ghost{background:transparent;color:var(--maroon);border-color:var(--gold)}
-.hero .btn.ghost:hover{background:rgba(184,146,62,.14)}
+.hero .btn.ghost{background:transparent;color:var(--green);border-color:var(--teal)}
+.hero .btn.ghost:hover{background:rgba(43,155,214,.12)}
 .photo{width:min(380px,100%);margin:6px auto 22px;padding:8px;background:#fffaf0;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px;border-radius:50% 50% 10px 10px/22% 22% 10px 10px}
 .photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:50% 50% 6px 6px/21% 21% 6px 6px}
 .photo[hidden]{display:none}
@@ -166,7 +167,7 @@ html.js .rv.on{opacity:1;transform:none}
 </section>
 
 <style>
-.prog{background:var(--parch2);border-top:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold)}
+.prog{background:var(--mint);border-top:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold)}
 .prog-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,60px);align-items:start}
 .dayline{font:700 clamp(24px,3vw,30px)/1.25 "EB Garamond",serif;color:var(--maroon);margin:0 0 2px}
 .dayline+p{font:500 18px/1.4 "Mukta Mahee",sans-serif;color:var(--soft);margin:0 0 14px}
@@ -317,7 +318,7 @@ footer p{margin:6px 0;font-size:17px}
 
   const hero = document.querySelector('.hero'), frame = el('frame');
   const rose = (x, y, r, blue) => {
-    const c = blue ? ['#22388f','#3550ad','#6f88d6','#162a72'] : ['#efe3c4','#f8f1dc','#fffaf0','#d6c49a'];
+    const c = blue ? ['#b3172b','#d4344a','#f08a9a','#7a0f1e'] : ['#f6d3da','#fbe8ec','#fffaf0','#d79aa8'];
     let g = `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rnd()*360).toFixed(0)})">`;
     for (let k = 0; k < 6; k++) g += `<ellipse cx="0" cy="${-r*.55}" rx="${r*.5}" ry="${r*.6}" fill="${c[0]}" stroke="${c[3]}" stroke-width=".8" transform="rotate(${k*60})"/>`;
     for (let k = 0; k < 5; k++) g += `<ellipse cx="0" cy="${-r*.32}" rx="${r*.36}" ry="${r*.42}" fill="${c[1]}" stroke="${c[3]}" stroke-width=".7" transform="rotate(${k*72+30})"/>`;
@@ -339,19 +340,19 @@ footer p{margin:6px 0;font-size:17px}
     let s = ``;
     const side = () => {
       const tx = cw * .42, ty = H * .6;
-      let c = `<path d="M-40 0H${cw+24}C${cw*.95} ${H*.22} ${cw*.4} ${H*.45} ${tx} ${ty}C${cw*.55} ${H*.72} ${cw*.95} ${H*.88} ${cw*1.05} ${H}H-40Z" fill="#22388f"/>`;
-      for (let f = .3; f < 1; f += .3) c += `<path d="M${(cw+24)*f} 0C${cw*.95*f} ${H*.22} ${cw*.4*f} ${H*.45} ${tx*f} ${ty}C${cw*.55*f} ${H*.72} ${cw*.95*f} ${H*.88} ${cw*1.05*f} ${H}" fill="none" stroke="#192b75" stroke-opacity="1" stroke-width="2"/>`;
+      let c = `<path d="M-40 0H${cw+24}C${cw*.95} ${H*.22} ${cw*.4} ${H*.45} ${tx} ${ty}C${cw*.55} ${H*.72} ${cw*.95} ${H*.88} ${cw*1.05} ${H}H-40Z" fill="#a8162a"/>`;
+      for (let f = .3; f < 1; f += .3) c += `<path d="M${(cw+24)*f} 0C${cw*.95*f} ${H*.22} ${cw*.4*f} ${H*.45} ${tx*f} ${ty}C${cw*.55*f} ${H*.72} ${cw*.95*f} ${H*.88} ${cw*1.05*f} ${H}" fill="none" stroke="#7f0f1f" stroke-opacity="1" stroke-width="2"/>`;
       c += `<path d="M${cw+24} 0C${cw*.95} ${H*.22} ${cw*.4} ${H*.45} ${tx} ${ty}C${cw*.55} ${H*.72} ${cw*.95} ${H*.88} ${cw*1.05} ${H}" fill="none" stroke="#c9a45a" stroke-width="2.5"/>`;
       c += `<ellipse cx="${tx*.7}" cy="${ty}" rx="${tx*.75}" ry="9" fill="#c9a45a" stroke="#8f6d24"/><path d="M${tx*1.2} ${ty}q10 6 4 34" fill="none" stroke="#c9a45a" stroke-width="3"/><path d="M${tx*1.2-6} ${ty+34}h20l-4 26h-12z" fill="#c9a45a"/>`;
       return c;
     };
     s += `<g class="sway">${side()}</g><g transform="translate(${W} 0) scale(-1 1)"><g class="sway r">${side()}</g></g>`;
-    s += `<rect x="0" y="0" width="${W}" height="${sh*.42}" fill="#1b2e78"/><rect x="0" y="${sh*.42-3}" width="${W}" height="3" fill="#c9a45a"/>`;
+    s += `<rect x="0" y="0" width="${W}" height="${sh*.42}" fill="#7a0f1e"/><rect x="0" y="${sh*.42-3}" width="${W}" height="3" fill="#c9a45a"/>`;
     const n = Math.max(3, Math.round(W / 280)), sw = W / n;
     for (let i = 0; i < n; i++) {
       const x0 = i * sw, x1 = x0 + sw, m = (x0 + x1) / 2, d = sh * 1.25;
-      s += `<path d="M${x0} ${sh*.4}Q${m} ${sh*.4 + d*2} ${x1} ${sh*.4}Z" fill="#22388f"/>`;
-      for (const k of [.45, .7]) s += `<path d="M${x0+sw*.12} ${sh*.42}Q${m} ${sh*.4 + d*2*k} ${x1-sw*.12} ${sh*.42}" fill="none" stroke="#192b75" stroke-opacity="1" stroke-width="2"/>`;
+      s += `<path d="M${x0} ${sh*.4}Q${m} ${sh*.4 + d*2} ${x1} ${sh*.4}Z" fill="#a8162a"/>`;
+      for (const k of [.45, .7]) s += `<path d="M${x0+sw*.12} ${sh*.42}Q${m} ${sh*.4 + d*2*k} ${x1-sw*.12} ${sh*.42}" fill="none" stroke="#7f0f1f" stroke-opacity="1" stroke-width="2"/>`;
       for (let t = .04; t < .97; t += 8 / sw) { const u = 1 - t, y = u*u*sh*.4 + 2*u*t*(sh*.4 + d*2) + t*t*sh*.4, x = u*u*x0 + 2*u*t*m + t*t*x1; s += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(y+9).toFixed(1)}" stroke="#d9b86a" stroke-width="1.6"/><circle cx="${x.toFixed(1)}" cy="${(y+10).toFixed(1)}" r="1.8" fill="#e6c983"/>`; }
       if (i) s += `<path d="M${x0} ${sh*.3}l-6 ${sh*.5}h12z" fill="#c9a45a"/><path d="M${x0-7} ${sh*.8}h14l-3 ${sh*.45}h-8z" fill="#d9b86a"/>`;
     }
