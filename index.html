@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Karanjit and Navneet v2</title>
+<title>Wedding Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Mukta+Mahee:wght@400;500;700&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@ nav ul a{display:inline-block;padding:8px 0;text-decoration:none;font-size:17px}
 nav ul a:hover{color:var(--goldl)}
 </style>
 <nav aria-label="Main">
-  <a class="mono" href="#top">Karanjit &amp; Navneet</a>
+  <a class="mono" href="#top"><span data-c="couple.groom"></span> &amp; <span data-c="couple.bride"></span></a>
   <ul>
     <li><a href="#invite">Invitation</a></li>
     <li><a href="#programme">Programme</a></li>
@@ -93,10 +93,10 @@ html.js .rv.on{opacity:1;transform:none}
   <svg id="frame" aria-hidden="true"></svg>
   <div class="petals" id="petals" aria-hidden="true"></div>
   <div class="in">
-    <div class="med" lang="pa">ੴ</div>
-    <p class="pa" lang="pa">ਵਿਆਹ ਸੁਨੇਹੜਾ</p>
-    <p class="sc">The Shubh Anand Karaj of</p>
-    <h1 class="names">Karanjit <span class="amp">&amp;</span> Navneet</h1>
+    <div class="med" lang="pa" data-c="hero.symbol"></div>
+    <p class="pa" lang="pa" data-c="hero.headingPa"></p>
+    <p class="sc" data-c="hero.subtitle"></p>
+    <h1 class="names"><span data-c="couple.groom"></span> <span class="amp">&amp;</span> <span data-c="couple.bride"></span></h1>
     <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
     <div class="count" id="count">
       <div><b id="cd-d">–</b><span>days</span></div>
@@ -104,8 +104,8 @@ html.js .rv.on{opacity:1;transform:none}
       <div><b id="cd-m">–</b><span>minutes</span></div>
       <div><b id="cd-s">–</b><span>seconds</span></div>
     </div>
-    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Big+B+Palace+Ferozepur+Road+Mallanwala+Khas" rel="noopener">Directions to venue</a>
-    <a class="btn ghost" id="calLink" href="#">Add to calendar</a>
+    <a class="btn" data-map href="#" rel="noopener" data-c="hero.directionsButton"></a>
+    <a class="btn ghost" id="calLink" href="#" data-c="hero.calendarButton"></a>
     <svg class="palki" id="palki" viewBox="0 0 440 290" aria-hidden="true"></svg>
   </div>
 </header>
@@ -129,34 +129,33 @@ html.js .rv.on{opacity:1;transform:none}
 <section class="band" id="invite">
   <div class="wrap">
     <div class="verse rv">
-      <p class="g" lang="pa">ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥</p>
-      <p class="g" lang="pa">ਲੱਖ ਖੁਸ਼ੀਆਂ ਪਾਤਸ਼ਾਹੀਆਂ, ਜੇ ਸਤਿਗੁਰ ਨਦਰਿ ਕਰੇ ॥</p>
-      <p class="t">A hundred thousand joys and kingdoms are ours, when the True Guru bestows His glance of grace.</p>
+      <div id="verseLines"></div>
+      <p class="t" data-c="verse.translation"></p>
       <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
-      <p class="g" lang="pa">‘ਪੰਜਾਬ ਵਸਦਾ ਗੁਰਾਂ ਦੇ ਨਾਂ ਤੇ’</p>
+      <p class="g" lang="pa" data-c="verse.taglinePa"></p>
     </div>
     <div class="inv">
       <article class="rv" lang="pa">
-        <p class="small">ਸਵ: ਸਰਦਾਰਨੀ ਅਤੇ ਸਵ: ਸ: ਸੋਹਣ ਸਿੰਘ ਜੋਸਨ<br>ਇਹਨਾਂ ਦੇ ਆਸ਼ਿਰਵਾਦ ਸਦਕਾ</p>
-        <p class="who">ਸ: ਦਰਸ਼ਨ ਸਿੰਘ ਜੋਸਨ ਅਤੇ ਸਰਦਾਰਨੀ ਅਮਨਦੀਪ ਕੌਰ</p>
-        <p>ਆਪ ਜੀ ਨੂੰ ਨਿਮਰਤਾ ਸਹਿਤ ਬੇਨਤੀ ਕਰਦੇ ਹਾਂ ਕਿ ਸਾਡੇ ਲਾਡਲੇ ਸਪੁੱਤਰ</p>
-        <p class="big">ਕਰਨਜੀਤ ਸਿੰਘ</p>
-        <p>ਦਾ ਸ਼ੁਭ ਅਨੰਦ ਕਾਰਜ</p>
-        <p class="big">ਨਵਨੀਤ ਕੌਰ</p>
-        <p class="small">(ਸਪੁੱਤਰੀ ਸ: ਕੁਲਦੀਪ ਸਿੰਘ ਬਿੰਦ ਅਤੇ ਸਰਦਾਰਨੀ ਮਨਜੀਤ ਕੌਰ<br>ਨਿਵਾਸੀ ਪਿੰਡ ਸ਼ੇਰ ਖਾਂ (ਫਿਰੋਜ਼ਪੁਰ))</p>
-        <p>ਦੇ ਨਾਲ ਹੋਣਾ ਨਿਸ਼ਚਿਤ ਹੋਇਆ ਹੈ। ਅਜਿਹੇ ਸ਼ੁਭ ਸਮੇਂ ਆਪ ਜਿਹੇ ਰਿਸ਼ਤੇਦਾਰਾਂ ਅਤੇ ਮਿੱਤਰਾਂ ਨਾਲ ਹੀ ਸ਼ੋਭਦੇ ਹਨ। ਸੋ ਆਪ ਜੀ ਨੇ ਦਿੱਤੇ ਪ੍ਰੋਗਰਾਮ ਅਨੁਸਾਰ ਪਰਿਵਾਰ ਸਮੇਤ ਸਾਡੇ ਨਿਵਾਸ ਅਸਥਾਨ ਬਸਤੀ ਅਕਾਲੀਆਂ ਵਾਲੀ ਪਿੰਡ ਚੁਗੱਤੇ ਵਾਲਾ (ਫਿਰੋਜ਼ਪੁਰ) ਵਿਖੇ ਦਰਸ਼ਨ ਦੇਣ ਦੀ ਕ੍ਰਿਪਾਲਤਾ ਕਰਨੀ ਜੀ।</p>
-        <p class="small">ਆਪ ਜੀ ਦੇ ਧੰਨਵਾਦੀ ਹੋਵਾਂਗੇ।</p>
+        <p class="small" data-c="invitationPunjabi.blessing"></p>
+        <p class="who" data-c="invitationPunjabi.hosts"></p>
+        <p data-c="invitationPunjabi.request"></p>
+        <p class="big" data-c="invitationPunjabi.groomFullName"></p>
+        <p data-c="invitationPunjabi.joiner"></p>
+        <p class="big" data-c="invitationPunjabi.brideFullName"></p>
+        <p class="small" data-c="invitationPunjabi.brideParents"></p>
+        <p data-c="invitationPunjabi.message"></p>
+        <p class="small" data-c="invitationPunjabi.thanks"></p>
       </article>
       <article class="rv">
-        <p class="small">With the blessings of the late Sardarni and the late S. Sohan Singh Josan</p>
-        <p class="who">S. Darshan Singh Josan and Sardarni Amandeep Kaur</p>
-        <p>humbly request your presence at the Shubh Anand Karaj of their beloved son</p>
-        <p class="big">Karanjit Singh</p>
-        <p>with</p>
-        <p class="big">Navneet Kaur</p>
-        <p class="small">daughter of S. Kuldeep Singh Bind and Sardarni Manjit Kaur, of village Sher Khan (Ferozepur)</p>
-        <p>Such happy occasions are graced only by relatives and friends like you. We warmly invite you and your family to join us, as per the programme, at our home in Basti Akaliyan Wali, village Chugatte Wala (Ferozepur).</p>
-        <p class="small">We will be grateful for your presence.</p>
+        <p class="small" data-c="invitationEnglish.blessing"></p>
+        <p class="who" data-c="invitationEnglish.hosts"></p>
+        <p data-c="invitationEnglish.request"></p>
+        <p class="big" data-c="invitationEnglish.groomFullName"></p>
+        <p data-c="invitationEnglish.joiner"></p>
+        <p class="big" data-c="invitationEnglish.brideFullName"></p>
+        <p class="small" data-c="invitationEnglish.brideParents"></p>
+        <p data-c="invitationEnglish.message"></p>
+        <p class="small" data-c="invitationEnglish.thanks"></p>
       </article>
     </div>
   </div>
@@ -182,22 +181,19 @@ html.js .rv.on{opacity:1;transform:none}
 </style>
 <section class="band prog" id="programme">
   <div class="wrap">
-    <h2>Programme <span lang="pa">ਪ੍ਰੋਗਰਾਮ</span></h2>
+    <h2><span data-c="programme.heading"></span> <span lang="pa" data-c="programme.headingPa"></span></h2>
     <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
     <div class="prog-grid">
       <div>
-        <p class="dayline">Saturday, 6 February 2027</p>
-        <p lang="pa">ਦਿਨ ਸ਼ਨੀਵਾਰ 6 ਫਰਵਰੀ 2027</p>
-        <ol class="sched rv">
-          <li><time>10:00<small>am</small></time><div><b>Shagun <span lang="pa">· ਸ਼ਗਨ</span></b><span>10:00 ਵਜੇ ਸਵੇਰੇ</span></div></li>
-          <li><time>11:00<small>am</small></time><div><b>Party <span lang="pa">· ਪਾਰਟੀ</span></b><span>11:00 ਵਜੇ ਸਵੇਰੇ</span></div></li>
-        </ol>
+        <p class="dayline" data-c="programme.dateLine"></p>
+        <p lang="pa" data-c="programme.dateLinePa"></p>
+        <ol class="sched rv" id="sched"></ol>
       </div>
       <div class="venue rv">
-        <h3>Big B Palace <span lang="pa">ਬਿਗ ਬੀ ਪੈਲੇਸ</span></h3>
-        <p>Ferozepur Road, Mallanwala Khas, Punjab</p>
-        <p class="vpa" lang="pa">ਫਿਰੋਜ਼ਪੁਰ ਰੋਡ, ਮੱਲਾਂਵਾਲਾ ਖਾਸ</p>
-        <p><a href="https://www.google.com/maps/search/?api=1&query=Big+B+Palace+Ferozepur+Road+Mallanwala+Khas" rel="noopener">Open in Google Maps</a></p>
+        <h3><span data-c="venue.name"></span> <span lang="pa" data-c="venue.namePa"></span></h3>
+        <p data-c="venue.address"></p>
+        <p class="vpa" lang="pa" data-c="venue.addressPa"></p>
+        <p><a data-map href="#" rel="noopener" data-c="venue.mapLinkText"></a></p>
       </div>
     </div>
   </div>
@@ -212,11 +208,11 @@ html.js .rv.on{opacity:1;transform:none}
 </style>
 <section class="band kids">
   <div class="wrap rv">
-    <p class="say" lang="pa">ਮੇਰੇ ਚਾਚੂ ਕੀ ਸ਼ਾਦੀ ਪਲ ਜਲੂਲ ਜਲੂਲ ਆਨਾ</p>
-    <p class="en">Do come to my Chachu's wedding, okay?</p>
+    <p class="say" lang="pa" data-c="kids.messagePa"></p>
+    <p class="en" data-c="kids.messageEn"></p>
     <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
-    <p class="from">Sehaj, Samarth &amp; Sabar</p>
-    <p lang="pa">ਸਹਿਜ, ਸਮਰੱਥ, ਸਬਰ</p>
+    <p class="from" data-c="kids.names"></p>
+    <p lang="pa" data-c="kids.namesPa"></p>
   </div>
 </section>
 
@@ -241,25 +237,18 @@ html.js .rv.on{opacity:1;transform:none}
 </style>
 <section class="band contact" id="contact">
   <div class="wrap">
-    <h2>With warm regards <span lang="pa">ਸਵਾਗਤ ਕਰਤਾ</span></h2>
+    <h2><span data-c="contact.heading"></span> <span lang="pa" data-c="contact.headingPa"></span></h2>
     <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
     <div class="c-grid">
       <div class="box rv">
-        <h3>Welcomed by <span lang="pa">ਸਵਾਗਤ ਕਰਤਾ</span></h3>
-        <ul>
-          <li>S. Darshan Singh Josan <span lang="pa">ਸ: ਦਰਸ਼ਨ ਸਿੰਘ ਜੋਸਨ</span></li>
-          <li>S. Sheetal Singh Josan <span lang="pa">ਸ: ਸ਼ੀਤਲ ਸਿੰਘ ਜੋਸਨ</span></li>
-          <li>The entire Josan family <span lang="pa">ਸਮੂਹ ਜੋਸਨ ਪਰਿਵਾਰ</span></li>
-        </ul>
-        <div class="phones">
-          <div class="phone"><span class="num">94631 33122</span><a class="btn" href="tel:+919463133122">Call</a><a class="btn" href="https://wa.me/919463133122" rel="noopener">WhatsApp</a></div>
-          <div class="phone"><span class="num">94639 77622</span><a class="btn" href="tel:+919463977622">Call</a><a class="btn" href="https://wa.me/919463977622" rel="noopener">WhatsApp</a></div>
-        </div>
+        <h3><span data-c="contact.welcomedByTitle"></span> <span lang="pa" data-c="contact.welcomedByTitlePa"></span></h3>
+        <ul id="welcomers"></ul>
+        <div class="phones" id="phones"></div>
       </div>
       <div class="box rv">
-        <h3>Eagerly awaiting you <span lang="pa">ਦਰਸ਼ਨ ਅਭਿਲਾਸ਼ੀ</span></h3>
-        <p class="fam">Nanke and Dadke</p>
-        <p lang="pa">ਨਾਨਕੇ ਅਤੇ ਦਾਦਕੇ</p>
+        <h3><span data-c="contact.awaitingTitle"></span> <span lang="pa" data-c="contact.awaitingTitlePa"></span></h3>
+        <p class="fam" data-c="contact.awaiting"></p>
+        <p lang="pa" data-c="contact.awaitingPa"></p>
       </div>
     </div>
   </div>
@@ -271,16 +260,48 @@ footer .names{font-size:34px;color:var(--goldl)}
 footer p{margin:6px 0;font-size:17px}
 </style>
 <footer>
-  <div class="names">Karanjit &amp; Navneet</div>
-  <p>06 · 02 · 2027 · Big B Palace, Mallanwala Khas</p>
-  <p lang="pa">ਸਮੂਹ ਜੋਸਨ ਪਰਿਵਾਰ</p>
+  <div class="names"><span data-c="couple.groom"></span> &amp; <span data-c="couple.bride"></span></div>
+  <p data-c="footer.line"></p>
+  <p lang="pa" data-c="footer.linePa"></p>
 </footer>
 
 <script>
-{
-  const WEDDING = new Date(Date.UTC(2027, 1, 6, 4, 30, 0)); // 6 Feb 2027, 10:00 am India time
-  const CAL = {title:"Karanjit Singh & Navneet Kaur – Shubh Anand Karaj", start:"20270206T043000Z", end:"20270206T103000Z", place:"Big B Palace, Ferozepur Road, Mallanwala Khas, Punjab"};
+/* All words, dates, names and phone numbers live in content.json.
+   Edit them there (or with admin.html); this file only holds the design. */
+(async () => {
   const el = id => document.getElementById(id);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const txt = v => esc(v).replace(/\n/g, '<br>');
+  const get = (o, path) => path.split('.').reduce((a, k) => a == null ? a : a[k], o);
+
+  /* load content: ?preview=1 shows the unsaved draft from admin.html */
+  let C;
+  const draft = new URLSearchParams(location.search).has('preview') && localStorage.getItem('wedding-content-draft');
+  if (draft) C = JSON.parse(draft);
+  else C = await fetch('content.json', {cache: 'no-cache'}).then(r => r.json());
+
+  document.title = C.pageTitle || document.title;
+  document.querySelectorAll('[data-c]').forEach(n => { n.innerHTML = txt(get(C, n.dataset.c)); });
+
+  const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.venue.mapSearch || C.venue.name);
+  document.querySelectorAll('[data-map]').forEach(a => a.href = mapUrl);
+
+  el('verseLines').innerHTML = (C.verse.linesPa || []).map(l => `<p class="g" lang="pa">${txt(l)}</p>`).join('');
+  el('sched').innerHTML = (C.programme.events || []).map(e =>
+    `<li><time>${esc(e.time)}<small>${esc(e.ampm)}</small></time><div><b>${esc(e.name)}${e.namePa ? ` <span lang="pa">· ${esc(e.namePa)}</span>` : ''}</b><span>${txt(e.note)}</span></div></li>`).join('');
+  el('welcomers').innerHTML = (C.contact.welcomedBy || []).map(p =>
+    `<li>${esc(p.name)}${p.namePa ? ` <span lang="pa">${esc(p.namePa)}</span>` : ''}</li>`).join('');
+  el('phones').innerHTML = (C.contact.phones || []).map(p => {
+    const n = String(p.number).replace(/[^\d+]/g, '');
+    return `<div class="phone"><span class="num">${esc(p.display)}</span><a class="btn" href="tel:${esc(n)}">Call</a>` +
+      (p.whatsapp ? `<a class="btn" href="https://wa.me/${esc(n.replace(/\D/g, ''))}" rel="noopener">WhatsApp</a>` : '') + '</div>';
+  }).join('');
+
+  const tz = C.event.timezoneOffset || '+05:30';
+  const WEDDING = new Date(C.event.start + ':00' + tz);
+  const END = new Date((C.event.end || C.event.start) + ':00' + tz);
+  const calStamp = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const CAL = {title: C.event.calendarTitle, start: calStamp(WEDDING), end: calStamp(END), place: [C.venue.name, C.venue.address].filter(Boolean).join(', ')};
   let seed = 11;
   const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 
@@ -360,7 +381,7 @@ footer p{margin:6px 0;font-size:17px}
   let timer;
   const tick = () => {
     let s = Math.max(0, Math.floor((WEDDING - new Date()) / 1000));
-    if (s === 0) { el('count').innerHTML = '<div><b>Today</b><span>is the day · ਅੱਜ ਸ਼ੁਭ ਦਿਨ ਹੈ</span></div>'; clearInterval(timer); return; }
+    if (s === 0) { el('count').innerHTML = `<div><b>Today</b><span>${esc(C.hero.todayMessage)}</span></div>`; clearInterval(timer); return; }
     el('cd-d').textContent = Math.floor(s / 86400); s %= 86400;
     el('cd-h').textContent = pad(Math.floor(s / 3600)); s %= 3600;
     el('cd-m').textContent = pad(Math.floor(s / 60));
@@ -371,7 +392,7 @@ footer p{margin:6px 0;font-size:17px}
   el('calLink').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(CAL.title) +
     '&dates=' + CAL.start + '/' + CAL.end + '&location=' + encodeURIComponent(CAL.place);
   el('calLink').target = '_blank'; el('calLink').rel = 'noopener';
-}
+})();
 </script>
 </body>
 </html>

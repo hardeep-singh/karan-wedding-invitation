@@ -1,0 +1,98 @@
+{
+  "pageTitle": "Karanjit and Navneet",
+  "couple": {
+    "groom": "Karanjit",
+    "bride": "Navneet"
+  },
+  "hero": {
+    "symbol": "ੴ",
+    "headingPa": "ਵਿਆਹ ਸੁਨੇਹੜਾ",
+    "subtitle": "The Shubh Anand Karaj of",
+    "directionsButton": "Directions to venue",
+    "calendarButton": "Add to calendar",
+    "todayMessage": "is the day · ਅੱਜ ਸ਼ੁਭ ਦਿਨ ਹੈ"
+  },
+  "event": {
+    "start": "2027-02-06T10:00",
+    "end": "2027-02-06T16:00",
+    "timezoneOffset": "+05:30",
+    "calendarTitle": "Karanjit Singh & Navneet Kaur – Shubh Anand Karaj"
+  },
+  "venue": {
+    "name": "Big B Palace",
+    "namePa": "ਬਿਗ ਬੀ ਪੈਲੇਸ",
+    "address": "Ferozepur Road, Mallanwala Khas, Punjab",
+    "addressPa": "ਫਿਰੋਜ਼ਪੁਰ ਰੋਡ, ਮੱਲਾਂਵਾਲਾ ਖਾਸ",
+    "mapSearch": "Big B Palace Ferozepur Road Mallanwala Khas",
+    "mapLinkText": "Open in Google Maps"
+  },
+  "verse": {
+    "linesPa": [
+      "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥",
+      "ਲੱਖ ਖੁਸ਼ੀਆਂ ਪਾਤਸ਼ਾਹੀਆਂ, ਜੇ ਸਤਿਗੁਰ ਨਦਰਿ ਕਰੇ ॥"
+    ],
+    "translation": "A hundred thousand joys and kingdoms are ours, when the True Guru bestows His glance of grace.",
+    "taglinePa": "‘ਪੰਜਾਬ ਵਸਦਾ ਗੁਰਾਂ ਦੇ ਨਾਂ ਤੇ’"
+  },
+  "invitationPunjabi": {
+    "blessing": "ਸਵ: ਸਰਦਾਰਨੀ ਅਤੇ ਸਵ: ਸ: ਸੋਹਣ ਸਿੰਘ ਜੋਸਨ\nਇਹਨਾਂ ਦੇ ਆਸ਼ਿਰਵਾਦ ਸਦਕਾ",
+    "hosts": "ਸ: ਦਰਸ਼ਨ ਸਿੰਘ ਜੋਸਨ ਅਤੇ ਸਰਦਾਰਨੀ ਅਮਨਦੀਪ ਕੌਰ",
+    "request": "ਆਪ ਜੀ ਨੂੰ ਨਿਮਰਤਾ ਸਹਿਤ ਬੇਨਤੀ ਕਰਦੇ ਹਾਂ ਕਿ ਸਾਡੇ ਲਾਡਲੇ ਸਪੁੱਤਰ",
+    "groomFullName": "ਕਰਨਜੀਤ ਸਿੰਘ",
+    "joiner": "ਦਾ ਸ਼ੁਭ ਅਨੰਦ ਕਾਰਜ",
+    "brideFullName": "ਨਵਨੀਤ ਕੌਰ",
+    "brideParents": "(ਸਪੁੱਤਰੀ ਸ: ਕੁਲਦੀਪ ਸਿੰਘ ਬਿੰਦ ਅਤੇ ਸਰਦਾਰਨੀ ਮਨਜੀਤ ਕੌਰ\nਨਿਵਾਸੀ ਪਿੰਡ ਸ਼ੇਰ ਖਾਂ (ਫਿਰੋਜ਼ਪੁਰ))",
+    "message": "ਦੇ ਨਾਲ ਹੋਣਾ ਨਿਸ਼ਚਿਤ ਹੋਇਆ ਹੈ। ਅਜਿਹੇ ਸ਼ੁਭ ਸਮੇਂ ਆਪ ਜਿਹੇ ਰਿਸ਼ਤੇਦਾਰਾਂ ਅਤੇ ਮਿੱਤਰਾਂ ਨਾਲ ਹੀ ਸ਼ੋਭਦੇ ਹਨ। ਸੋ ਆਪ ਜੀ ਨੇ ਦਿੱਤੇ ਪ੍ਰੋਗਰਾਮ ਅਨੁਸਾਰ ਪਰਿਵਾਰ ਸਮੇਤ ਸਾਡੇ ਨਿਵਾਸ ਅਸਥਾਨ ਬਸਤੀ ਅਕਾਲੀਆਂ ਵਾਲੀ ਪਿੰਡ ਚੁਗੱਤੇ ਵਾਲਾ (ਫਿਰੋਜ਼ਪੁਰ) ਵਿਖੇ ਦਰਸ਼ਨ ਦੇਣ ਦੀ ਕ੍ਰਿਪਾਲਤਾ ਕਰਨੀ ਜੀ।",
+    "thanks": "ਆਪ ਜੀ ਦੇ ਧੰਨਵਾਦੀ ਹੋਵਾਂਗੇ।"
+  },
+  "invitationEnglish": {
+    "blessing": "With the blessings of the late Sardarni and the late S. Sohan Singh Josan",
+    "hosts": "S. Darshan Singh Josan and Sardarni Amandeep Kaur",
+    "request": "humbly request your presence at the Shubh Anand Karaj of their beloved son",
+    "groomFullName": "Karanjit Singh",
+    "joiner": "with",
+    "brideFullName": "Navneet Kaur",
+    "brideParents": "daughter of S. Kuldeep Singh Bind and Sardarni Manjit Kaur, of village Sher Khan (Ferozepur)",
+    "message": "Such happy occasions are graced only by relatives and friends like you. We warmly invite you and your family to join us, as per the programme, at our home in Basti Akaliyan Wali, village Chugatte Wala (Ferozepur).",
+    "thanks": "We will be grateful for your presence."
+  },
+  "programme": {
+    "heading": "Programme",
+    "headingPa": "ਪ੍ਰੋਗਰਾਮ",
+    "dateLine": "Saturday, 6 February 2027",
+    "dateLinePa": "ਦਿਨ ਸ਼ਨੀਵਾਰ 6 ਫਰਵਰੀ 2027",
+    "events": [
+      { "time": "10:00", "ampm": "am", "name": "Shagun", "namePa": "ਸ਼ਗਨ", "note": "10:00 ਵਜੇ ਸਵੇਰੇ" },
+      { "time": "11:00", "ampm": "am", "name": "Party", "namePa": "ਪਾਰਟੀ", "note": "11:00 ਵਜੇ ਸਵੇਰੇ" }
+    ]
+  },
+  "kids": {
+    "messagePa": "ਮੇਰੇ ਚਾਚੂ ਕੀ ਸ਼ਾਦੀ ਪਲ ਜਲੂਲ ਜਲੂਲ ਆਨਾ",
+    "messageEn": "Do come to my Chachu's wedding, okay?",
+    "names": "Sehaj, Samarth & Sabar",
+    "namesPa": "ਸਹਿਜ, ਸਮਰੱਥ, ਸਬਰ"
+  },
+  "contact": {
+    "heading": "With warm regards",
+    "headingPa": "ਸਵਾਗਤ ਕਰਤਾ",
+    "welcomedByTitle": "Welcomed by",
+    "welcomedByTitlePa": "ਸਵਾਗਤ ਕਰਤਾ",
+    "welcomedBy": [
+      { "name": "S. Darshan Singh Josan", "namePa": "ਸ: ਦਰਸ਼ਨ ਸਿੰਘ ਜੋਸਨ" },
+      { "name": "S. Sheetal Singh Josan", "namePa": "ਸ: ਸ਼ੀਤਲ ਸਿੰਘ ਜੋਸਨ" },
+      { "name": "The entire Josan family", "namePa": "ਸਮੂਹ ਜੋਸਨ ਪਰਿਵਾਰ" }
+    ],
+    "phones": [
+      { "display": "94631 33122", "number": "+919463133122", "whatsapp": true },
+      { "display": "94639 77622", "number": "+919463977622", "whatsapp": true }
+    ],
+    "awaitingTitle": "Eagerly awaiting you",
+    "awaitingTitlePa": "ਦਰਸ਼ਨ ਅਭਿਲਾਸ਼ੀ",
+    "awaiting": "Nanke and Dadke",
+    "awaitingPa": "ਨਾਨਕੇ ਅਤੇ ਦਾਦਕੇ"
+  },
+  "footer": {
+    "line": "06 · 02 · 2027 · Big B Palace, Mallanwala Khas",
+    "linePa": "ਸਮੂਹ ਜੋਸਨ ਪਰਿਵਾਰ"
+  }
+}

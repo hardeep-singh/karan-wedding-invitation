@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Edit invitation</title>
+<style>
+:root{--ink:#1d2a55;--soft:#5b6178;--blue:#22388f;--gold:#b8923e;--line:#e3d3a8;--bg:#fbf5e6;--card:#fffcf3;--ok:#1f7a3a;--err:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Gurmukhi",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:2px solid var(--gold)}
+header h1{font-size:18px;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;min-height:40px;padding:0 16px;border-radius:8px;border:1.5px solid var(--gold);background:#fff;color:var(--blue);cursor:pointer;font-weight:600}
+button.primary{background:var(--gold);color:#fff}
+button.small{min-height:32px;padding:0 10px;font-size:14px}
+button.danger{color:var(--err);border-color:#e0b4b0}
+button:disabled{opacity:.5;cursor:default}
+main{max-width:860px;margin:0 auto;padding:16px}
+#status{margin:0 0 12px;padding:10px 14px;border-radius:8px;display:none}
+#status.ok{display:block;background:#e5f4e9;color:var(--ok)}
+#status.err{display:block;background:#fbe9e7;color:var(--err)}
+#status.info{display:block;background:#eef1fb;color:var(--blue)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 12px}
+details>summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:17px;color:var(--blue)}
+details>.body{padding:4px 16px 16px}
+.field{margin:0 0 12px}
+.field label{display:block;font-weight:600;font-size:14px;color:var(--soft);margin-bottom:4px}
+input[type=text],input[type=password],input[type=datetime-local],textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid #cdbf98;border-radius:6px;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+.item{border:1px dashed var(--line);border-radius:8px;padding:12px;margin:0 0 10px;background:#fff}
+.item-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:600;color:var(--soft);font-size:14px}
+.item-head .bar{gap:4px}
+.group{border-left:3px solid var(--line);padding-left:12px;margin:0 0 12px}
+.group>h4{margin:0 0 8px;color:var(--soft);font-size:15px}
+.hint{font-size:13px;color:var(--soft);margin:-2px 0 6px}
+#settings .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){#settings .row{grid-template-columns:1fr}}
+code{background:#f3ead2;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Edit wedding invitation</h1>
+  <div class="bar">
+    <button id="previewBtn" type="button">Preview</button>
+    <button id="downloadBtn" type="button">Download file</button>
+    <button id="saveBtn" type="button" class="primary">Publish changes</button>
+  </div>
+</header>
+<main>
+  <p id="status" role="status"></p>
+
+  <details id="settings">
+    <summary>Publishing settings (one time)</summary>
+    <div class="body">
+      <p class="hint">To publish straight to the website you need a GitHub access token for this repository. It is saved only in this browser. Without it you can still use <b>Download file</b> and upload <code>content.json</code> on GitHub by hand.</p>
+      <div class="row">
+        <div class="field"><label for="sRepo">Repository (owner/name)</label><input type="text" id="sRepo"></div>
+        <div class="field"><label for="sBranch">Branch</label><input type="text" id="sBranch"></div>
+      </div>
+      <div class="field"><label for="sToken">GitHub token</label><input type="password" id="sToken" autocomplete="off" placeholder="github_pat_…"></div>
+      <div class="bar"><button type="button" id="sSave">Save settings</button><button type="button" id="sForget" class="danger">Forget token</button></div>
+    </div>
+  </details>
+
+  <form id="form" onsubmit="return false"></form>
+</main>
+
+<script>
+/* ---------- settings ---------- */
+const DEFAULT_REPO = 'hardeep-singh/karan-wedding-invitation';
+const DEFAULT_BRANCH = 'main';
+const FILE = 'content.json';
+const LS = {repo: 'wedding-admin-repo', branch: 'wedding-admin-branch', token: 'wedding-admin-token', draft: 'wedding-content-draft'};
+
+/* Friendly names for sections and fields. Any new field added to content.json
+   appears automatically; add a label here only if you want a nicer name. */
+const LABELS = {
+  pageTitle: 'Browser tab title', couple: 'Couple (short names)', groom: 'Groom', bride: 'Bride',
+  hero: 'Top of the page', symbol: 'Symbol in the circle', headingPa: 'Punjabi heading', subtitle: 'Line above the names',
+  directionsButton: 'Directions button text', calendarButton: 'Calendar button text', todayMessage: 'Message shown on the wedding day',
+  event: 'Date & time (for countdown and calendar)', start: 'Starts', end: 'Ends', timezoneOffset: 'Time zone offset (India = +05:30)', calendarTitle: 'Calendar event title',
+  venue: 'Venue', name: 'Name', namePa: 'Name (Punjabi)', address: 'Address', addressPa: 'Address (Punjabi)', mapSearch: 'Google Maps search text', mapLinkText: 'Map link text',
+  verse: 'Gurbani verse', linesPa: 'Verse lines (Punjabi)', translation: 'English translation', taglinePa: 'Tagline (Punjabi)',
+  invitationPunjabi: 'Invitation card – Punjabi', invitationEnglish: 'Invitation card – English',
+  blessing: 'Blessings of', hosts: 'Hosts (parents)', request: 'Request line', groomFullName: 'Groom full name', joiner: 'Joining words',
+  brideFullName: 'Bride full name', brideParents: "Bride's parents", message: 'Main message', thanks: 'Thank-you line',
+  programme: 'Programme', heading: 'Heading', dateLine: 'Date line', dateLinePa: 'Date line (Punjabi)', events: 'Events',
+  time: 'Time (e.g. 10:00)', ampm: 'am / pm', note: 'Small note',
+  kids: "Kids' message", messagePa: 'Message (Punjabi)', messageEn: 'Message (English)', names: 'Names', namesPa: 'Names (Punjabi)',
+  contact: 'Contact', welcomedByTitle: '"Welcomed by" heading', welcomedByTitlePa: '"Welcomed by" heading (Punjabi)', welcomedBy: 'Welcomed by – people',
+  phones: 'Phone numbers', display: 'Number as shown', number: 'Number with country code (+91…)', whatsapp: 'Show WhatsApp button',
+  awaitingTitle: '"Awaiting you" heading', awaitingTitlePa: '"Awaiting you" heading (Punjabi)', awaiting: 'Awaiting – text', awaitingPa: 'Awaiting – text (Punjabi)',
+  footer: 'Footer', line: 'Footer line', linePa: 'Footer line (Punjabi)'
+};
+const label = (k) => LABELS[k] || String(k).replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
+
+const $ = id => document.getElementById(id);
+const status = (msg, kind = 'info') => { const s = $('status'); s.textContent = msg; s.className = kind; };
+const settings = () => ({repo: $('sRepo').value.trim(), branch: $('sBranch').value.trim(), token: $('sToken').value.trim()});
+
+let data = null, sha = null;
+
+/* ---------- UTF-8 safe base64 (Punjabi text) ---------- */
+const toB64 = str => { const b = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
+const fromB64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
+
+/* ---------- build the form from the JSON ---------- */
+function blankLike(v) {
+  if (Array.isArray(v)) return [];
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, blankLike(x)]));
+  if (typeof v === 'boolean') return v;
+  return '';
+}
+
+function render() {
+  const form = $('form'); form.innerHTML = '';
+  for (const [k, v] of Object.entries(data)) {
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      const d = document.createElement('details');
+      d.innerHTML = `<summary></summary><div class="body"></div>`;
+      d.querySelector('summary').textContent = label(k);
+      build(d.querySelector('.body'), v, k);
+      form.append(d);
+    } else {
+      const wrap = document.createElement('details'); wrap.open = true;
+      wrap.innerHTML = `<summary></summary><div class="body"></div>`;
+      wrap.querySelector('summary').textContent = label(k);
+      build(wrap.querySelector('.body'), {[k]: v}, '', data);
+      form.append(wrap);
+    }
+  }
+}
+
+function build(host, obj, path, parentOverride) {
+  const target = parentOverride || obj;
+  for (const [k, v] of Object.entries(obj)) {
+    if (Array.isArray(v)) host.append(arrayField(target, k));
+    else if (v && typeof v === 'object') {
+      const g = document.createElement('div'); g.className = 'group';
+      g.innerHTML = '<h4></h4>'; g.firstChild.textContent = label(k);
+      build(g, v, path + '.' + k); host.append(g);
+    } else host.append(field(target, k));
+  }
+}
+
+function field(obj, k) {
+  const f = document.createElement('div'); f.className = 'field';
+  const id = 'f' + Math.random().toString(36).slice(2);
+  const lab = document.createElement('label'); lab.htmlFor = id; lab.textContent = label(k); f.append(lab);
+  const v = obj[k];
+  let input;
+  if (typeof v === 'boolean') {
+    input = document.createElement('input'); input.type = 'checkbox'; input.checked = v;
+    input.onchange = () => { obj[k] = input.checked; dirty(); };
+  } else if ((k === 'start' || k === 'end') && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v)) {
+    input = document.createElement('input'); input.type = 'datetime-local'; input.value = v;
+    input.oninput = () => { obj[k] = input.value; dirty(); };
+  } else {
+    const long = String(v).length > 60 || String(v).includes('\n');
+    input = document.createElement(long ? 'textarea' : 'input');
+    if (!long) input.type = 'text';
+    input.value = v ?? '';
+    input.oninput = () => { obj[k] = input.value; dirty(); };
+    if (long) { const h = document.createElement('p'); h.className = 'hint'; h.textContent = 'Press Enter for a new line.'; f.append(h); }
+  }
+  input.id = id; f.append(input);
+  return f;
+}
+
+function arrayField(obj, k) {
+  const g = document.createElement('div'); g.className = 'group';
+  const h = document.createElement('h4'); h.textContent = label(k); g.append(h);
+  const list = document.createElement('div'); g.append(list);
+  const arr = obj[k];
+  const template = arr.length ? blankLike(arr[0]) : '';
+  const draw = () => {
+    list.innerHTML = '';
+    arr.forEach((item, i) => {
+      const box = document.createElement('div'); box.className = 'item';
+      const head = document.createElement('div'); head.className = 'item-head';
+      head.innerHTML = `<span>#${i + 1}</span><span class="bar"></span>`;
+      const bar = head.querySelector('.bar');
+      const btn = (t, fn, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.className = 'small ' + cls; b.textContent = t; b.onclick = fn; bar.append(b); return b; };
+      btn('↑', () => { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; dirty(); draw(); }).disabled = i === 0;
+      btn('↓', () => { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; dirty(); draw(); }).disabled = i === arr.length - 1;
+      btn('Remove', () => { if (confirm('Remove this item?')) { arr.splice(i, 1); dirty(); draw(); } }, 'danger');
+      box.append(head);
+      if (item && typeof item === 'object') build(box, item, '');
+      else box.append(field(arr, i));
+      list.append(box);
+    });
+  };
+  draw();
+  const add = document.createElement('button'); add.type = 'button'; add.className = 'small'; add.textContent = '+ Add';
+  add.onclick = () => { arr.push(structuredClone(template)); dirty(); draw(); };
+  g.append(add);
+  return g;
+}
+
+function dirty() {
+  localStorage.setItem(LS.draft, JSON.stringify(data));
+  status('You have unsaved changes. Click "Publish changes" when ready.', 'info');
+}
+
+/* ---------- load ---------- */
+async function load() {
+  const s = settings();
+  try {
+    if (s.token) {
+      const r = await gh(`contents/${FILE}?ref=${encodeURIComponent(s.branch)}`);
+      sha = r.sha; data = JSON.parse(fromB64(r.content));
+      status('Loaded the latest content from GitHub.', 'ok');
+    } else {
+      data = await fetch(FILE, {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error('Could not load ' + FILE); return r.json(); });
+      status('Loaded. Add a GitHub token in "Publishing settings" to publish directly.', 'info');
+    }
+    render();
+  } catch (e) { status('Could not load content: ' + e.message, 'err'); }
+}
+
+async function gh(path, opts = {}) {
+  const s = settings();
+  const r = await fetch(`https://api.github.com/repos/${s.repo}/${path}`, {
+    ...opts,
+    headers: {'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + s.token, ...(opts.headers || {})}
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.message || ('HTTP ' + r.status));
+  return j;
+}
+
+/* ---------- actions ---------- */
+$('saveBtn').onclick = async () => {
+  const s = settings();
+  if (!s.token) { $('settings').open = true; status('Add your GitHub token in "Publishing settings" first, or use "Download file".', 'err'); return; }
+  const b = $('saveBtn'); b.disabled = true; status('Publishing…', 'info');
+  try {
+    const latest = await gh(`contents/${FILE}?ref=${encodeURIComponent(s.branch)}`);
+    const msg = prompt('Short note about what you changed (optional):', 'Update invitation content') || 'Update invitation content';
+    const r = await gh(`contents/${FILE}`, {method: 'PUT', body: JSON.stringify({
+      message: msg, branch: s.branch, sha: latest.sha,
+      content: toB64(JSON.stringify(data, null, 2) + '\n')
+    })});
+    sha = r.content.sha;
+    localStorage.removeItem(LS.draft);
+    status('Published! The website updates in about 1–2 minutes (refresh the page to see it).', 'ok');
+  } catch (e) { status('Publish failed: ' + e.message, 'err'); }
+  b.disabled = false;
+};
+
+$('previewBtn').onclick = () => { localStorage.setItem(LS.draft, JSON.stringify(data)); window.open('index.html?preview=1', '_blank'); };
+
+$('downloadBtn').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + '\n'], {type: 'application/json'}));
+  a.download = FILE; a.click();
+  status('Downloaded content.json. Upload it to the repository on GitHub (Add file → Upload files) to publish.', 'info');
+};
+
+$('sSave').onclick = () => {
+  const s = settings();
+  localStorage.setItem(LS.repo, s.repo); localStorage.setItem(LS.branch, s.branch);
+  if (s.token) localStorage.setItem(LS.token, s.token);
+  status('Settings saved.', 'ok'); load();
+};
+$('sForget').onclick = () => { localStorage.removeItem(LS.token); $('sToken').value = ''; status('Token removed from this browser.', 'ok'); };
+
+$('sRepo').value = localStorage.getItem(LS.repo) || DEFAULT_REPO;
+$('sBranch').value = localStorage.getItem(LS.branch) || DEFAULT_BRANCH;
+$('sToken').value = localStorage.getItem(LS.token) || '';
+if (!$('sToken').value) $('settings').open = true;
+window.addEventListener('beforeunload', e => { if ($('status').className === 'info' && /unsaved/.test($('status').textContent)) e.preventDefault(); });
+load();
+</script>
+</body>
+</html>
