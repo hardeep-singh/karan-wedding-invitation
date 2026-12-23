@@ -1,6 +1,6 @@
 # Runs when photos are added to (or removed from) images/gallery/.
 # Makes web-sized copies and thumbnails, updates images/gallery/gallery.json,
-# commits them, and asks GitHub Pages to rebuild the site.
+# and commits them; GitHub Pages then rebuilds the site by itself.
 name: Update photo gallery
 
 on:
@@ -16,7 +16,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: gallery
@@ -41,6 +40,3 @@ jobs:
           git commit -m "Update photo gallery"
           git pull --rebase origin main
           git push
-          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
-        env:
-          GH_TOKEN: ${{ github.token }}
