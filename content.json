@@ -108,6 +108,11 @@
     "tapToWatch": "Tap to watch",
     "storyTitle": "Wedding Invitation"
   },
+  "gallery": {
+    "heading": "Gallery",
+    "headingPa": "ਤਸਵੀਰਾਂ",
+    "list": "images/gallery/gallery.json"
+  },
   "contact": {
     "heading": "With warm regards",
     "headingPa": "ਸਵਾਗਤ ਕਰਤਾ",

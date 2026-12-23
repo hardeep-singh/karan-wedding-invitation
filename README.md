@@ -32,6 +32,19 @@ The token is stored only in that person's browser. Click **Forget token** on a s
 
 **No token?** Use **Download file**, then on GitHub open the repo → **Add file → Upload files** → upload `content.json` → **Commit changes**.
 
+## Adding photos to the Gallery
+
+1. On GitHub open the repo → `images` → `gallery`.
+2. Click **Add file → Upload files** and drag in your photos (you can drag a whole folder or many photos at once). JPG, PNG, WEBP and iPhone HEIC all work.
+3. Click **Commit changes**.
+
+That's it. A GitHub Action (**Actions** tab → *Update photo gallery*) then makes phone-friendly copies, fixes rotation and updates the list; about 2–3 minutes later the photos appear in the **Gallery** section of the website. The Gallery section stays hidden while the folder is empty.
+
+- Photos are shown in **file-name order**: name them `01-…`, `02-…` to choose the order.
+- To remove a photo, delete it from `images/gallery/` (not from `web/` or `thumbs/`).
+- Don't edit `images/gallery/web/`, `thumbs/` or `gallery.json` by hand: they are rebuilt automatically.
+- On a phone, open github.com in the browser (not the GitHub app) and choose "Desktop site" to see the Upload button.
+
 ## Giving control to another person
 
 1. On GitHub open the repo → **Settings → Collaborators → Add people** → enter their GitHub username or email.

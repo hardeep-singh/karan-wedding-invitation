@@ -1,0 +1,46 @@
+# Runs when photos are added to (or removed from) images/gallery/.
+# Makes web-sized copies and thumbnails, updates images/gallery/gallery.json,
+# commits them, and asks GitHub Pages to rebuild the site.
+name: Update photo gallery
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'images/gallery/**'
+      - '!images/gallery/web/**'
+      - '!images/gallery/thumbs/**'
+      - '!images/gallery/gallery.json'
+      - 'scripts/build_gallery.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: gallery
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow pillow-heif
+      - run: python scripts/build_gallery.py
+      - name: Commit gallery files
+        run: |
+          git add -A images/gallery
+          if git diff --cached --quiet; then echo "Nothing to update"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update photo gallery"
+          git pull --rebase origin main
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+        env:
+          GH_TOKEN: ${{ github.token }}

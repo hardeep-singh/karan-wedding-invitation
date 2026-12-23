@@ -436,6 +436,38 @@ html.sv-on{overflow:hidden}
 </div>
 
 <style>
+.gal{text-align:center}
+.ggrid{columns:2;column-gap:12px;max-width:1000px;margin:0 auto;text-align:left}
+@media(min-width:700px){.ggrid{columns:3;column-gap:16px}}
+@media(min-width:1000px){.ggrid{columns:4}}
+.ggrid button{display:block;width:100%;margin:0 0 12px;padding:5px;border:1.5px solid var(--gold);border-radius:10px;background:#fffaf0;cursor:pointer;break-inside:avoid;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.ggrid button.in{opacity:1;transform:none}
+.ggrid img{display:block;width:100%;height:auto;border-radius:6px;background:var(--parch2)}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(5,9,31,.96);display:none;align-items:center;justify-content:center;touch-action:pan-y}
+.lb.open{display:flex;animation:svIn .3s ease both}
+.lb img{max-width:94vw;max-height:84vh;max-height:84svh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);transition:opacity .25s}
+.lb .lb-x,.lb .lb-nav{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;width:48px;height:48px;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lb .lb-x{top:max(14px,env(safe-area-inset-top));right:14px}
+.lb .lb-nav{top:50%;margin-top:-24px}
+.lb .prev{left:10px}.lb .next{right:10px}
+.lb .lb-n{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#e8dcc0;font:600 15px Cinzel,serif;letter-spacing:.1em}
+</style>
+<section class="band gal" id="gallery" hidden>
+  <div class="wrap">
+    <h2><span data-c="gallery.heading"></span> <span lang="pa" data-c="gallery.headingPa"></span></h2>
+    <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
+    <div class="ggrid" id="gGrid"></div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
+  <img id="lbImg" alt="">
+  <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous photo">&#8249;</button>
+  <button class="lb-nav next" id="lbNext" type="button" aria-label="Next photo">&#8250;</button>
+  <button class="lb-x" id="lbClose" type="button" aria-label="Close">&times;</button>
+  <div class="lb-n" id="lbN"></div>
+</div>
+
+<style>
 .contact{background:var(--green);color:var(--parch);border-top:3px solid var(--gold)}
 .contact h2{color:var(--goldl)}
 .contact h2 [lang=pa],.contact h3 [lang=pa]{color:#e8dcc0}
@@ -640,7 +672,7 @@ footer p{margin:6px 0;font-size:17px}
   const fadeIn = () => { clearInterval(fadeT); audio.volume = 0; fadeT = setInterval(() => { audio.volume = Math.min(target, audio.volume + target / 20); if (audio.volume >= target) clearInterval(fadeT); }, 100); };
   // no "is it paused?" check: Safari keeps a refused play() pending for a moment,
   // which would make us skip the very touch that is allowed to start the sound.
-  let videoPlaying = false;                            // the invitation video is playing: keep quiet and still
+  let videoPlaying = false, viewing = false;        // video or photo viewer open: page stays still                            // the invitation video is playing: keep quiet and still
   const tryMusic = () => { if (M.file && !playing && !videoPlaying) audio.play().then(fadeIn).catch(() => {}); };
   if (!M.file) mbtn.hidden = true;
   if (M.file) {
@@ -677,7 +709,7 @@ footer p{margin:6px 0;font-size:17px}
       requestAnimationFrame(step);
     };
     const start = () => {
-      if (videoPlaying) { clearTimeout(resumeT); resumeT = setTimeout(start, A.resumeAfterSeconds * 1000); return; }
+      if (videoPlaying || viewing) { clearTimeout(resumeT); resumeT = setTimeout(start, A.resumeAfterSeconds * 1000); return; }
       if (running || atEnd()) return;
       running = true; t0 = 0; pos = expected = scrollY;
       root.style.scrollBehavior = 'auto';
@@ -735,6 +767,52 @@ footer p{margin:6px 0;font-size:17px}
     };
     document.querySelectorAll('.vShare').forEach(b => b.onclick = share);
   }
+
+  /* photo gallery: photos dropped into images/gallery/ are listed in gallery.json
+     (made automatically by scripts/build_gallery.py on GitHub) */
+  const G = C.gallery || {};
+  if (G.list) fetch(G.list, {cache: 'no-cache'}).then(r => r.ok ? r.json() : []).then(list => {
+    if (!Array.isArray(list) || !list.length) return;
+    el('gallery').hidden = false;
+    const grid = el('gGrid'), lb = el('lb'), img = el('lbImg');
+    const seen = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } }), {threshold: .1}) : null;
+    list.forEach((p, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label', `Photo ${i + 1}`);
+      b.innerHTML = `<img src="${esc(p.thumb || p.src)}" alt="" loading="lazy" width="${+p.w || 4}" height="${+p.h || 3}">`;
+      b.onclick = () => show(i);
+      grid.append(b);
+      seen ? seen.observe(b) : b.classList.add('in');
+    });
+    let cur = 0;
+    const show = i => {
+      cur = (i + list.length) % list.length;
+      img.style.opacity = 0;
+      img.onload = () => img.style.opacity = 1;
+      img.src = list[cur].src;
+      el('lbN').textContent = `${cur + 1} / ${list.length}`;
+      if (!lb.classList.contains('open')) { lb.classList.add('open'); document.documentElement.classList.add('sv-on'); viewing = true; }
+      [list[cur + 1], list[cur - 1]].forEach(n => { if (n) new Image().src = n.src; });   // preload neighbours
+    };
+    const hide = () => { lb.classList.remove('open'); document.documentElement.classList.remove('sv-on'); viewing = false; };
+    const solo = list.length < 2;
+    el('lbPrev').hidden = el('lbNext').hidden = solo;
+    el('lbPrev').onclick = e => { e.stopPropagation(); show(cur - 1); };
+    el('lbNext').onclick = e => { e.stopPropagation(); show(cur + 1); };
+    el('lbClose').onclick = hide;
+    lb.onclick = e => { if (e.target === lb) hide(); };
+    addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') hide(); else if (e.key === 'ArrowRight') show(cur + 1); else if (e.key === 'ArrowLeft') show(cur - 1);
+    });
+    let x0 = null;                                             // swipe left / right
+    lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+    lb.addEventListener('touchend', e => {
+      if (x0 === null || solo) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 45) show(cur + (dx < 0 ? 1 : -1));
+    }, {passive: true});
+  }).catch(() => {});
 
   /* landing screen: plays its intro, then zooms away into the page (or straight away on tap) */
   const cover = el('cover'), root = document.documentElement;
