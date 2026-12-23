@@ -174,6 +174,7 @@ nav ul a:hover{color:var(--goldl)}
   <ul>
     <li><a href="#invite">Invitation</a></li>
     <li><a href="#programme">Programme</a></li>
+    <li><a href="#video">Video</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -359,6 +360,80 @@ html.js .rv.on{opacity:1;transform:none}
     <p lang="pa" data-c="kids.namesPa"></p>
   </div>
 </section>
+
+<style>
+.vid{text-align:center;background:var(--parch2);border-top:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold)}
+.vid .note{color:var(--soft);margin:-14px 0 22px;font-style:italic}
+/* story-style: a round photo with a glowing ring, tap opens the full-screen video */
+.story{display:inline-flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
+.story .ring{position:relative;flex:none;display:block;width:168px;height:168px;border-radius:50%;padding:5px}
+.story .ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--goldl),var(--maroon),#d4344a,var(--gold),var(--goldl));animation:spin 4s linear infinite}
+.story .ring img{position:relative;display:block;width:158px;height:158px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:4px solid var(--parch2)}
+.story .play{position:absolute;right:6px;bottom:6px;width:44px;height:44px;border-radius:50%;background:var(--maroon);border:3px solid var(--parch2);display:grid;place-items:center;color:#fff}
+.story .play svg{width:18px;height:18px;margin-left:3px}
+.story b{font:600 22px/1.2 "EB Garamond",serif;color:var(--maroon)}
+.story small{font-size:16px;color:var(--soft);margin-top:-8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* full-screen story viewer */
+.sv{position:fixed;inset:0;z-index:70;background:#05091f;display:none;align-items:center;justify-content:center}
+.sv.open{display:flex;animation:svIn .35s ease both}
+@keyframes svIn{from{opacity:0;transform:scale(.96)}}
+html.sv-on{overflow:hidden}
+.sv-box{position:relative;height:100%;max-height:100svh;aspect-ratio:9/16;max-width:100vw;background:#0e1b4a}
+.sv-box video{display:block;width:100%;height:100%;object-fit:contain;background:#0e1b4a}
+.sv-top{position:absolute;left:0;right:0;top:0;padding:max(10px,env(safe-area-inset-top)) 12px 18px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0));color:#fff}
+.sv-bar{height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.sv-bar i{display:block;height:100%;width:0;background:#fff}
+.sv-head{display:flex;align-items:center;gap:10px;margin-top:10px;text-align:left}
+.sv-head img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:2px solid var(--goldl)}
+.sv-head b{display:block;font:600 17px/1.2 "EB Garamond",serif}
+.sv-head span{font-size:13px;opacity:.85}
+.sv-x{margin-left:auto;width:44px;height:44px;border:0;background:none;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.sv-bottom{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;padding:28px 14px max(16px,env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.6))}
+.sv-bottom .btn{flex:1 1 0;max-width:200px;padding:0 10px;color:#fff;border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.sv-bottom .btn.wa{background:#1fa855;border-color:#1fa855}
+.sv-bottom .btn svg{width:20px;height:20px;margin-right:8px}
+.sv-replay{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);color:#fff;display:none;place-items:center;cursor:pointer}
+.sv.ended .sv-replay,.sv.paused .sv-replay{display:grid}
+.sv-replay svg{width:30px;height:30px;margin-left:4px}
+.vbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.vbtns .btn{background:var(--maroon);color:#fffaf0;border-color:var(--maroon)}
+.vbtns .btn:hover{background:var(--maroon2)}
+.vbtns .btn.ghost{background:transparent;color:var(--maroon);border-color:var(--gold)}
+.vbtns .btn svg{width:20px;height:20px;margin-right:8px}
+@media(max-width:600px){.vbtns .btn{flex:1 1 0;min-width:0;padding:0 12px}}
+</style>
+<section class="band vid" id="video">
+  <div class="wrap rv">
+    <h2><span data-c="video.heading"></span> <span lang="pa" data-c="video.headingPa"></span></h2>
+    <svg class="orn" aria-hidden="true"><use href="#divider"/></svg>
+    <p class="note" data-c="video.note"></p>
+    <button class="story" id="storyOpen" type="button" aria-label="Watch the invitation video">
+      <span class="ring"><img id="storyThumb" src="images/couple.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span></span>
+      <b><span data-c="couple.groom"></span> &amp; <span data-c="couple.bride"></span></b>
+      <small data-c="video.tapToWatch"></small>
+    </button>
+    <div class="vbtns">
+      <button class="btn vShare" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg><span data-c="video.shareButton"></span></button>
+      <a class="btn ghost vDownload" href="#" download="Karanjeet-Navneet-Wedding-Invitation.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg><span data-c="video.downloadButton"></span></a>
+    </div>
+  </div>
+</section>
+<div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="Invitation video">
+  <div class="sv-box">
+    <video id="invVideo" playsinline preload="none" width="1080" height="1920"></video>
+    <button class="sv-replay" id="svReplay" type="button" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></button>
+    <div class="sv-top">
+      <div class="sv-bar"><i id="svBar"></i></div>
+      <div class="sv-head"><img id="svAvatar" src="images/couple.jpg" alt=""><div><b><span data-c="couple.groom"></span> &amp; <span data-c="couple.bride"></span></b><span data-c="video.storyTitle"></span></div>
+        <button class="sv-x" id="svClose" type="button" aria-label="Close">&times;</button></div>
+    </div>
+    <div class="sv-bottom">
+      <button class="btn wa vShare" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg><span data-c="video.shareButton"></span></button>
+      <a class="btn vDownload" href="#" download="Karanjeet-Navneet-Wedding-Invitation.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg><span data-c="video.downloadButton"></span></a>
+    </div>
+  </div>
+</div>
 
 <style>
 .contact{background:var(--green);color:var(--parch);border-top:3px solid var(--gold)}
@@ -565,7 +640,8 @@ footer p{margin:6px 0;font-size:17px}
   const fadeIn = () => { clearInterval(fadeT); audio.volume = 0; fadeT = setInterval(() => { audio.volume = Math.min(target, audio.volume + target / 20); if (audio.volume >= target) clearInterval(fadeT); }, 100); };
   // no "is it paused?" check: Safari keeps a refused play() pending for a moment,
   // which would make us skip the very touch that is allowed to start the sound.
-  const tryMusic = () => { if (M.file && !playing) audio.play().then(fadeIn).catch(() => {}); };
+  let videoPlaying = false;                            // the invitation video is playing: keep quiet and still
+  const tryMusic = () => { if (M.file && !playing && !videoPlaying) audio.play().then(fadeIn).catch(() => {}); };
   if (!M.file) mbtn.hidden = true;
   if (M.file) {
     audio.src = M.file;
@@ -601,6 +677,7 @@ footer p{margin:6px 0;font-size:17px}
       requestAnimationFrame(step);
     };
     const start = () => {
+      if (videoPlaying) { clearTimeout(resumeT); resumeT = setTimeout(start, A.resumeAfterSeconds * 1000); return; }
       if (running || atEnd()) return;
       running = true; t0 = 0; pos = expected = scrollY;
       root.style.scrollBehavior = 'auto';
@@ -616,6 +693,48 @@ footer p{margin:6px 0;font-size:17px}
     addEventListener('scroll', () => { if (started && !running) poke(); }, {passive: true});
     return {begin() { if (!A.enabled || reduceMotion) return; started = true; start(); }};
   })();
+
+  /* invitation video, shown like a story: tap the ring to watch full screen;
+     share sends the video file itself where the phone allows it, else the link */
+  const V = C.video || {}, vid = el('invVideo'), sv = el('sv');
+  if (!V.file) { el('video').remove(); sv.remove(); }
+  else {
+    vid.src = V.file; if (V.poster) vid.poster = V.poster;
+    if (C.hero.photo) { el('storyThumb').src = C.hero.photo; el('svAvatar').src = C.hero.photo; }
+    document.querySelectorAll('.vDownload').forEach(a => a.href = V.file);
+    const state = () => { sv.classList.toggle('paused', vid.paused && !vid.ended); sv.classList.toggle('ended', vid.ended); };
+    vid.addEventListener('play', () => { videoPlaying = true; audio.pause(); state(); });
+    vid.addEventListener('pause', state);
+    vid.addEventListener('ended', state);
+    vid.addEventListener('timeupdate', () => { el('svBar').style.width = (vid.currentTime / (vid.duration || 1) * 100) + '%'; });
+    const open = () => {
+      sv.classList.add('open'); document.documentElement.classList.add('sv-on');
+      vid.currentTime = 0; vid.play().catch(state);
+    };
+    const close = () => {
+      vid.pause(); sv.classList.remove('open', 'paused', 'ended'); document.documentElement.classList.remove('sv-on');
+      videoPlaying = false; tryMusic();
+    };
+    el('storyOpen').onclick = open;
+    el('svClose').onclick = close;
+    el('svReplay').onclick = () => { if (vid.ended) vid.currentTime = 0; vid.play(); };
+    vid.onclick = () => vid.paused ? vid.play() : vid.pause();          // tap the video to pause / resume
+    addEventListener('keydown', e => { if (e.key === 'Escape' && sv.classList.contains('open')) close(); });
+    const pageUrl = location.href.split(/[?#]/)[0];
+    const share = async () => {
+      const text = (V.shareText || document.title) + '\n' + pageUrl;
+      try {
+        if (navigator.canShare) {
+          const blob = await fetch(V.file).then(r => r.blob());
+          const file = new File([blob], 'Karanjeet-Navneet-Wedding-Invitation.mp4', {type: 'video/mp4'});
+          if (navigator.canShare({files: [file]})) { await navigator.share({files: [file], text}); return; }
+        }
+        if (navigator.share) { await navigator.share({title: document.title, text, url: pageUrl}); return; }
+      } catch (err) { if (err && err.name === 'AbortError') return; }
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    };
+    document.querySelectorAll('.vShare').forEach(b => b.onclick = share);
+  }
 
   /* landing screen: plays its intro, then zooms away into the page (or straight away on tap) */
   const cover = el('cover'), root = document.documentElement;

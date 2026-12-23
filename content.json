@@ -96,6 +96,18 @@
     "names": "Sehaz, Samrath & Sabar",
     "namesPa": "ਸਹਿਜ, ਸਮਰੱਥ, ਸਬਰ"
   },
+  "video": {
+    "file": "video/invitation.mp4",
+    "poster": "video/poster.jpg",
+    "heading": "Invitation Video",
+    "headingPa": "ਸੱਦਾ ਵੀਡੀਓ",
+    "note": "Share it with family on WhatsApp",
+    "shareButton": "Share video",
+    "downloadButton": "Download video",
+    "shareText": "You are invited to the wedding of Karanjeet & Navneet",
+    "tapToWatch": "Tap to watch",
+    "storyTitle": "Wedding Invitation"
+  },
   "contact": {
     "heading": "With warm regards",
     "headingPa": "ਸਵਾਗਤ ਕਰਤਾ",
